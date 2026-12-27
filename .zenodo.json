@@ -2,14 +2,14 @@
   "title": "Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.1",
-  "publication_date": "2026-12-27",
+  "version": "2.0.0",
+  "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "Uniform long mollified moments and equal-weight bounds for simple critical zeros of holomorphic newforms. Prime marks give positivity below the single-piece threshold. For one form under GRH, Fourier tests bound multiplicities and a sign relaxation lowers the pair correlation support needed for simplicity. omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal adversarial auditing and computational verification.",
+  "description": "Unconditional equal-weight family bounds for simple critical zeros of holomorphic newforms exceed 30.86669648% at height N^(1/20) for squarefree levels and 36.01484446236% in the level-one weight aspect. A marked inverse gives a positive proportion at N^0.40722 beyond the single-piece range of the linear detector. For one form under GRH, more than 41.91564489% of zero mass has multiplicity at most two. The individual simplicity bound additionally assumes PC(0.55). omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal adversarial auditing and computational verification.",
   "keywords": [
     "L-functions",
     "simple zeros",

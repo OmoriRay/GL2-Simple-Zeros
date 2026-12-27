@@ -1,60 +1,82 @@
-# GL2-Simple-Zeros v1.1.1
+# GL2-Simple-Zeros v2.0.0
 
 **Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions**
 
-omoriray | 2026-12-27
+omoriray | 2026-12-28
 
-[Public preprint](paper/main.pdf) | [Submission copy](paper/tlms-submission.pdf)
+[Public preprint](paper/main.pdf) | [Submission copy](paper/tlms-submission.pdf) | [Source](paper/main.tex)
 
-## Results
+## Unconditional family bounds
 
-- At each squarefree level N and fixed even weight, the lower proportion
-  of simple critical zeros exceeds 28.211298% at height N^(1/20)
-  and 36.014844% at N^omega for sufficiently small fixed omega > 0.
-  The Full certificate gives over 36.01484424% at omega = 10^-10
-  and applies unchanged for each smaller fixed positive exponent.
-  The shifted harmonic moment holds
-  uniformly for rho = (1+2*omega)*(1/2+lambda) < 1 in the level range.
-  Positive finite insertions transfer the bounded count to equal weights.
-- The same eight Square coefficients give over 0.022164% at N^0.2535
-  (theta = 0.327) and over 0.0005436% at N^0.25374 (theta = 0.3267).
-  Both lengths are below the single-piece threshold in (0.32704812,
-  0.32704814). Only the second height excludes every positive single-piece
-  guarantee for this linear detector in the admissible range.
-- Across level-one even weights in [K,2K], the 67-coefficient witness
-  gives over 36.014844462% at height K^omega for fixed 0 < omega <= 1.
-  The single-piece linear-detector guarantee is at most 35.62685747%.
-- For one primitive holomorphic form under GRH, more than 41.91470%
-  of the zero mass has multiplicity at most two. The single-kernel
-  half-window ceiling is 41.990749355%. A simple-zero bound above
-  0.3893748% also requires PC(0.55). The nonpositive Fourier tail gives
-  0.5475 <= Delta_A < 0.54865702, strictly below the bandlimited
-  threshold 0.5501939647 < Delta_B < 0.5501939648.
+At each squarefree level N tending to infinity, take all newforms of fixed
+even weight and trivial character. The lower proportion of simple critical
+zeros is the liminf of the sum of counts divided by the sum of all zero
+counts, including multiplicity. All heights and lengths use fixed exponents.
 
-All proportions are lower limits. Family counts sum numerators and
-denominators separately over normalized newforms. Weight two does
-not give a product statement for J_0(N). The individual unconditional
-positive-proportion problem remains open.
+| Height | Strict lower bound | Profile | Lambda |
+| --- | ---: | --- | ---: |
+| N^(1/20) | 30.86669648% | High | 0.4318181818 |
+| N^0.2535 | 12.37222874% | Mid | 0.2476775 |
+| N^0.25374 | 12.35216369% | Mid | 0.247519 |
+| N^0.4068 | 0.022164% | Square | 0.1635 |
+| N^0.40722 | 0.0005436% | Square | 0.16335 |
+| N^omega for fixed 0 < omega <= 10^-10 | 36.014844451% | Deep | 0.49999999984 |
+
+The small-exponent assertion is asymptotic with no explicit starting level.
+Weight two gives no assertion about coincident zeros in the product for J_0(N).
+
+The shifted harmonic moment now covers rho = (1+2*omega)*(1/2+lambda)
+< 1+omega/2 for 0 < omega < 1/2. The proof keeps both logarithmic phases
+after Poisson summation, handles the exceptional moduli by Ramanujan sums
+and controls the large divisors by reconstruction and a spectral mean square.
+Positive finite insertions transfer the bounded zero count to equal weights.
+
+For the specified inverse and linear detector, the single-piece threshold
+satisfies 0.32704812 < theta_* < 0.32704814 with theta = 2*lambda.
+The supremum of admissible positive single-piece height exponents lies
+between 0.4068 and 0.40684. Thus 0.25374 now allows a positive single
+piece. At 0.40722 the marked profile succeeds beyond both thresholds.
+
+At level one, summing over all even weights in [K,2K] at height K^omega
+for fixed 0 < omega <= 1 gives over **36.01484446236%** with the
+97-coefficient Deep profile. The single-piece guarantee has supremum
+at most 35.62685747%. Neither family result gives a bound for each form.
+
+## One form under GRH
+
+For a fixed primitive holomorphic cusp form under GRH, more than
+**41.91564489%** of the zero mass has multiplicity at most two.
+The half-window single-kernel guarantee is at most 41.96588671%.
+The relaxed and bandlimited thresholds satisfy
+
+```text
+0.5483 <= Delta_A < 0.5486444616 < 0.5501939647 < Delta_B < 0.5501939648.
+```
+
+The simple-zero bound above 0.40562828% also requires PC(0.55).
+An unconditional positive proportion for an individual form remains open.
 
 ## Reproduce
 
-From the repository root with Python 3.13, Node.js 22 and Tectonic 0.17.0 run
+From the repository root with Python 3.13, Node.js 22 or later and Tectonic 0.17.0 run
 
 ```sh
 python -B scripts/verify_certificates.py
-node .github/check.mjs
 tectonic --keep-logs paper/main.tex
 tectonic --keep-logs paper/tlms-submission.tex
 node .github/check.mjs
 ```
 
-The standard-library verifier uses integers and rational numbers.
-It checks finite comparisons, with additional finite arithmetic examples
-for the level trace. Analytic arguments are in the paper. The checker
-requires identical editions and sole authorship and checks available
-build logs, citations, metadata and ASCII source files. PDF files are
-native binaries. Local research notes are outside the release.
+The verifier uses standard-library integer and rational arithmetic.
+It checks strict margins, series tails, Bernstein covers, Fourier signs,
+periodic dual bounds and finite examples of the trace arithmetic.
+The Node check compares both manuscripts, all printed coefficient arrays,
+the level and weight witnesses, references, ASCII, metadata and available logs.
+The paper supplies the analytic proofs. Neither check verifies those proofs.
 
-## AI assistance disclosure
+## Methodology and AI assistance disclosure
 
-omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal adversarial auditing and computational verification.
+omoriray is the sole responsible author. OpenAI and Gemini assisted with
+mathematical research, drafting, internal adversarial auditing and
+computational verification. Numerical searches supplied candidates.
+The exact checks use only the printed rational data and comparison rules.

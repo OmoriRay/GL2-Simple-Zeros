@@ -27,7 +27,7 @@ pdfauthor={omoriray}}
 \DeclareMathOperator{\sinc}{sinc}
 \title[Simple critical zeros and multiplicities]{Simple critical zeros in holomorphic families and multiplicity bounds for individual $\mathrm{GL}(2)$ $L$-functions}
 \author{omoriray}
-\date{December 27, 2026 (v1.1.1)}
+\date{December 28, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11M41; Secondary 11F30, 11F72}
 \keywords{Simple zeros, mollifiers, Petersson formula, pair correlation}
 \begin{document}
@@ -35,11 +35,11 @@ pdfauthor={omoriray}}
 We prove a shifted mollified moment for holomorphic newforms at
 each squarefree level and across even weights at level one. We
 transfer the resulting count of simple critical zeros to equal
-weights. The lower proportion exceeds $28.211298\%$ at height
-$N^{1/20}$ and $36.014844462\%$ in the weight aspect. Marking
-prime divisors gives a positive proportion at $N^{.25374}$,
+weights. The lower proportion exceeds $30.86669648\%$ at height
+$N^{1/20}$ and $36.01484446236\%$ in the weight aspect. Marking
+prime divisors gives a positive proportion at $N^{.40722}$,
 where every admissible single piece with our linear detector fails.
-For one form under GRH, more than $41.91470\%$ of the zero mass has
+For one form under GRH, more than $41.91564489\%$ of the zero mass has
 multiplicity at most two. Allowing a nonpositive Fourier tail
 strictly reduces the pair correlation support needed to detect
 simplicity by this test.
@@ -65,20 +65,26 @@ Our family statistic is
 Both sums use the same family and height. The limit runs through the
 indicated conductor parameter. All exponents are fixed before taking limits.
 
+Our two family results are unconditional.
 \begin{theorem}[Squarefree levels]\label{th:A}
 Fix an even $k\ge2$. For $H_k^*(N)$ as squarefree $N\to\infty$,
 \[
-\begin{array}{c|ccc}
- T&N^{1/20}&N^{.2535}&N^{.25374}\\ \hline
- \kappa>&28.211298\%&.022164\%&.0005436\%
+\begin{array}{c|cc}
+ T&N^{1/20}&N^{.2535}\\ \hline
+ \kappa>&30.86669648\%&12.37222874\%
+\end{array}
+\qquad
+\begin{array}{c|cc}
+ T&N^{.25374}&N^{.40722}\\ \hline
+ \kappa>&12.35216369\%&.0005436\%
 \end{array}
 \]
-At $T=N^{.25374}$ no admissible single piece with the linear
+At $T=N^{.40722}$ no admissible single piece with the linear
 detector of Section~\ref{sec:count} gives a positive lower bound.
 
-For $T=N^\omega$ with $\omega>0$ fixed and sufficiently small,
-the limiting lower proportion exceeds $36.014844\%$.
-In particular, $\omega=10^{-10}$ gives $\kappa>36.01484424\%$.
+For $T=N^\omega$ with any fixed $0<\omega\le10^{-10}$,
+the limiting lower proportion exceeds $36.014844451\%$.
+This is an asymptotic assertion with no explicit starting level.
 The estimates hold uniformly for $X\le N\le2X$ with $X$ replacing $N$
 in the heights, hence for every nonempty selection of those levels.
 \end{theorem}
@@ -87,7 +93,7 @@ with $J_0(N)$. Zeros of distinct factors can coincide in the product.
 
 \begin{theorem}[Weights and the single-piece optimum]\label{th:B}
 For all even $K\le k\le2K$ taken together at level one, $T=K^\omega$,
-$0<\omega\le1$, we have $\kappa>36.014844462\%$.
+$0<\omega\le1$, we have $\kappa>36.01484446236\%$.
 With the inverse coefficients and linear detector of Section~\ref{sec:count},
 the single-piece guarantee over real endpoint-normalized $H^1$ profiles
 and $0<\vartheta=2\lambda<1$ has supremum
@@ -108,15 +114,15 @@ The weight average includes both root numbers.
 Fix a primitive holomorphic cuspidal eigenform, allowing nebentypus,
 and assume GRH for its $L$-function. The lower proportion
 $\kappa_{\le2}$ of zeros of multiplicity at most two, counted with
-multiplicity, exceeds $41.91470\%$. The half-window single-kernel
-guarantee defined in Section~\ref{sec:pair} is at most $41.990749355\%$.
+multiplicity, exceeds $41.91564489\%$. The half-window single-kernel
+guarantee defined in Section~\ref{sec:pair} is at most $41.96588671\%$.
 For the simplicity test the thresholds for a
 nonpositive Fourier tail and for compact Fourier support satisfy
 \[
- .5475\le\Delta_A<.54865702<.5501939647<\Delta_B<.5501939648 .
+ .5483\le\Delta_A<.5486444616<.5501939647<\Delta_B<.5501939648 .
 \]
 Under the additional pair correlation hypothesis $\PC(.55)$ of that
-section the lower proportion of simple zeros exceeds $.3893748\%$.
+section the lower proportion of simple zeros exceeds $.40562828\%$.
 \end{theorem}
 
 \subsection{Benchmarks and scope}
@@ -138,8 +144,10 @@ length of an inverse Dirichlet polynomial. Following Feng's use of
 products of prime logarithms for zeta \cite{Feng}, we attach ordered
 lists of powers to primes in a Hecke inverse. The new moment treats
 all fixed lists, including shared primes across the two sides, at
-the full lengths stated below. Its proof separates oldforms before
-two Poisson summations and transfers the bounded zero statistic by
+the full lengths stated below. We separate oldforms before two
+Poisson summations. The two logarithmic phases have opposite signs.
+Their Hessian determinant survives the addition of the Bessel phase,
+giving a saving in height. We transfer the bounded zero statistic by
 positive finite insertions. The unmarked energy, comparable to
 \cite[Section 2]{AT}, then gives a uniform benchmark over detector
 parameters and profiles.
@@ -161,7 +169,7 @@ parameter in estimates and $C$ for the conductor scale.
 \begin{array}{c|cccc}
  &P&T&C&\text{range}\\ \hline
  \text{level}&X&X^\omega&XT^2&0<\omega<1/2,\quad
- 0<\lambda<(1/2-\omega)/(1+2\omega)\\
+ 0<2\lambda<(1-\omega)/(1+2\omega)\\
  \text{weight}&K&K^\omega&K^2&0<\omega\le1,\quad0<\lambda<1/2
 \end{array}
 \]
@@ -203,7 +211,7 @@ moment \eqref{eq:shift} by $\mathcal M_d$. Then
 \]
 uniformly on the discs and, for levels, over squarefree $X\le N\le2X$.
 In particular the level range reaches every fixed
-$\rho=(1+2\omega)(1/2+\lambda)<1$. For $D$ in \eqref{eq:D},
+$\rho=(1+2\omega)(1/2+\lambda)<1+\omega/2$. For $D$ in \eqref{eq:D},
 the equal-weight family count satisfies $\kappa\ge-\log(D)/r$.
 \end{maintheorem}
 Sections~\ref{sec:shift}--\ref{sec:marked} prove the moment and
@@ -227,6 +235,9 @@ the change of argument of $\eta_f X_f V$ is at most $\pi$ times one
 plus the number of simple zeros, by splitting at real-part crossings.
 Left semicircles traversed upwards contribute $-(m-1)\pi$ each in
 the limit. The extra segment costs at most $\pi$ per detour.
+Thus a common zero costs at most $(2-m)\pi\le0$ in this upper
+bound, even for $m=2$. There are no other line zeros of $V$ on
+$I$ by the real-part identity.
 
 Close to the right clockwise, counting the indented zeros in $N_V^+$,
 the number of zeros of $V$ on or right of the line in the strip of
@@ -245,8 +256,9 @@ Consequently
  S_f(T)\ge U\LL/(2\pi)-2N_V^++O_\eta(T+\log C),\qquad
  \NN_f(T)=T\LL/\pi+O(T+\log C),
 \]
-where the full phase follows by integrating Stirling down to height one
-and using the bounded-height gamma factor below it.
+where the full phase follows by integrating Stirling down to height one.
+At bounded height the gamma logarithmic derivative is $O(\log(2k))$,
+uniformly including weight two.
 
 Littlewood's rectangle for $V\psi$ gives
 \[
@@ -256,8 +268,11 @@ Each counted zero has horizontal distance at least $r/\LL$.
 The right integral is bounded since the absolutely convergent
 logarithm has no constant term and all frequencies have magnitude
 at least $\log 2$. Left-edge logarithmic singularities are integrable
-by local factorization. Jensen in height and in the family proves
-the assertion since $T$ grows as a fixed positive power.
+by local factorization. Use the same inward limits for both
+rectangles. Jensen in height and in the family bounds the averaged
+logarithmic integral by $(U/2)\log(c+o(1))$. In particular the
+left side forces $c\ge1$. Division by $T\LL/\pi$ proves the
+assertion since $T$ grows as a fixed positive power.
 \end{proof}
 
 \section{The shifted product and trace variables}\label{sec:shift}
@@ -323,8 +338,9 @@ Hecke multiplication leaves trace indices
 \]
 summed over $h_1\mid(m_0,u'_1), h_2\mid(n_0,u'_2), g\mid(l,d^2)$.
 In particular $(i,N)=1$, $(j,N^2)\mid N$ and $ij\le d^2mn u_1u_2$.
-We use the classical Petersson formula in the normalization of
-\cite{ILS}. Its full kernel at level $D$ is
+We use the classical Petersson formula, including weight two,
+in the normalization of \cite[Proposition 2.1]{ILS}.
+Its full kernel at level $D$ is
 \[
  \Delta_D(i,j)=\1_{i=j}+2\pi i_{\rm c}^{-k}
  \sum_{D\mid c}\frac{S(i,j;c)}c J_{k-1}(4\pi\sqrt{ij}/c),
@@ -385,7 +401,10 @@ if $p\parallel j$, apart from the common scalar. Tensoring gives
 \]
 Here brackets denote indicators. The product is $\ll X^\eps Q/D$. Expanding
 $1/((p+1)(1-u^2))=p^{-1}\sum_{a\ge0}\lambda_g(p^{2a})p^{-a}$
-by the Hecke recurrence, the operators at distinct primes commute.
+by the Hecke recurrence gives commuting operators at distinct primes.
+The series are absolutely convergent by $|\lambda_g(p^{2a})|\le2a+1$.
+At a removed prime $p$, multiplication by $\lambda_g(p^{2a})$
+acts on the first index, prime to $p$, even when $p\parallel j$.
 Inclusion-exclusion gives \eqref{eq:sieve} since each nonempty
 set of raised primes contributes $(1-1)^{\#\text{primes}}$.
 
@@ -407,14 +426,15 @@ Sum using $h_N^{-1}\ll X^\eps$ and, for any fixed $\gamma>0$,
 \]
 since each sufficiently large factor is at most $p^\eps$.
 Thus $\E1=1+o(1)$ in both families. Set
-$R=\sqrt C M=X^\rho$, $\rho=(1+2\omega)(1/2+\lambda)<1$.
+$R=\sqrt C M=X^\rho$, $\rho=(1+2\omega)(1/2+\lambda)$.
 Summing \eqref{eq:short} directly costs
 $\ll X^{O(\eps)}R^{3/2}/N$ by summing $(mn u_1u_2)^{-1/4}$.
-To reach $\rho<1$ we separate large divisors before Poisson summation.
+We instead require only $R/(N\sqrt T)\ll X^{-\sigma}$, where
+$\sigma=1+\omega/2-\rho>0$.
 
 \subsection{Reconstruction at a lower level}
-Fix $0<20\delta<1-\rho$ and take $\eps$ sufficiently small compared
-with $\delta,\omega$. All estimates below are uniform in the divisors
+Take $\eps$ sufficiently small compared with
+$\sigma,\omega,1/2-\omega$. All estimates below are uniform in the divisors
 $LD=N$, $Q\mid D$, $\ell\mid L^\infty$ and the four bad parts.
 Constants may depend on the fixed shifts' discs, $k,d$, profiles and
 smooth weights. We treat the first piece. For the second replace
@@ -485,12 +505,12 @@ $\prod_{p\mid N}(1+p^{-1/2})^2\ll X^\eps$.
 
 \subsection{A mean square and the large divisors}
 \begin{lemma}\label{lem:largeparts}
-For $z=1/2+\sigma+it'$, $0\le\sigma\le2\eps$, $|t'|\asymp T$,
+For $z=1/2+\xi+it'$, $0\le\xi\le2\eps$, $|t'|\asymp T$,
 \[
  \sum_{g\in H_k^*(Q)}\omega_{g,Q}|L(z,g)\Psi_{g,j}|^2
  \ll X^{O(\eps)}(1+TM/\sqrt Q).
 \]
-The off-diagonal contribution with $\max(L,\ell,B)>X^\delta$
+The off-diagonal contribution with $\max(L,\ell)>T$
 is $o(1)$ in each piece.
 \end{lemma}
 \begin{proof}
@@ -501,6 +521,9 @@ We first prove
  \ll_k(1+Y/Q)\sum|a_n|^2 .
 \end{equation}
 By duality take a unit Petersson norm cusp form in their span.
+In the orthonormal basis $g/\|g\|_Q$ its unitary Fourier
+coefficients are the dual sums with multipliers
+$(4\pi)^{(k-1)/2}\sqrt{\omega_{g,Q}/\Gamma(k-1)}$.
 Integrate its squared modulus against $y^{k-2}\dd x\dd y$ on the
 strip $0\le x<1$, $y\ge1/Y$. Parseval bounds the sum of the first
 $Y$ squared unitary coefficients from below in the integral, since
@@ -538,13 +561,17 @@ These coefficients are independent of $g$ at each fixed $Q$.
 The Hecke rule applies even for $(n,Q)>1$ since $(x,Q)=1$.
 Stirling and a far right shift give the truncation, while a shift
 to $(\eps)$ bounds both weights by $X^{O(\eps)}$.
-The exterior ratio is $\ll(\sqrt Q T)^{-2\sigma}$. For fixed
+The exterior ratio is $\ll(\sqrt Q T)^{-2\xi}$. For fixed
 $a,v,y$ the factorizations of $av^2$ cost divisor bounds and each
 summand costs $X^{O(\eps)}/(vy\sqrt a)$. Harmonic summation gives
 $\sum_a|A_\zeta(a)|^2\ll X^{O(\eps)}$. Apply \eqref{eq:large}
 separately after $|u+v|^2\le2(|u|^2+|v|^2)$.
 
-Now apply Cauchy in Lemma~\ref{lem:restore}. Since
+On the truncated contour of Lemma~\ref{lem:restore} we have
+$|\Im(z_j+s)|\asymp T$ since $\log^2 X=o(T)$, and
+$0\le\Re(z_j+s)-1/2\le2\eps$ for either choice of shifts.
+Apply Cauchy in the sum over $g$, after bounding the deleted
+local factors and the three inserted eigenvalues absolutely. Since
 $U_g\ll X^\eps Q/D$, the contribution for the fixed data is
 \[
  \ll\frac{X^{O(\eps)}\tau(\ell^2)}{\ell\sqrt B L}
@@ -552,22 +579,87 @@ $U_g\ll X^\eps Q/D$, the contribution for the fixed data is
  \ll\frac{X^{O(\eps)}\tau(\ell^2)}{\ell\sqrt B}
  \left(\frac1L+\frac{R}{N\sqrt L}\right).
 \]
-Extract $X^{-\delta/2}$ for large $L$ or $\ell$ and $X^{-\delta/4}$
-for large $B$, leaving summable powers by the sparse product bound,
-including the divisor-many splittings of $B$. To subtract the full
-diagonals return to the truncated sum. They require $\ell=w=1$ and
-save $1/L$ or $1/s_b=B^{-1/2}$ against the absolute mass of
-Section~\ref{sec:time}, estimated there without $1/s_b$.
+For $L>T$ the parentheses are $O(T^{-1}+X^{-\sigma})$.
+For $\ell>T$ extract $T^{-1/2}$ from $1/\ell$, leaving
+$\ell^{-1/2}$ and a net bound $O(T^{-1/2}+X^{-\sigma})$
+apart from divisor factors. The sparse product bound absorbs the
+remaining sums, including the divisor-many splittings of $B$.
+To subtract the full diagonals return to the truncated sum.
+They require $\ell=w=1$, hence $L>T$ here, and save $1/L$
+against the absolute mass in Section~\ref{sec:time}.
+\end{proof}
+
+\subsection{Oscillation in the two Poisson integrals}
+Let $|t|\asymp T$, $T\ge2$, and let $a(x,y)$ be smooth on a
+fixed compact subrectangle of the positive quadrant, supported in
+its interior, with bounded derivatives. For fixed $m=k-1\ge1$ put
+\[
+ I=\iint a(x,y)J_m(z\sqrt{xy})
+ e^{i_{\rm c}(-t\log x+t\log y+ux+vy)}\dd x\dd y,\qquad z>0 .
+\]
+\begin{lemma}\label{lem:osc}
+Uniformly in the real linear coefficients $u,v$, for a sufficiently
+large fixed $C_0$ depending on the supports,
+\[
+ |I|\ll \log(2+T+z)
+ \begin{cases}
+ \min(z,1)/T,&z\le C_0T,\\
+ 1/z,&z>C_0T .
+ \end{cases}
+\]
+For $\max(|u|,|v|)>C_1(T+z)$ one also has
+$I\ll_j\min(z,1)(1+|u|+|v|)^{-j}$ for every fixed $j$.
+\end{lemma}
+\begin{proof}
+We detail the elementary estimate used twice here. Suppose a smooth
+phase in two variables has Hessian of bounded norm with determinant
+bounded away from zero, and bounded third derivatives. With large
+parameter $V$ its integral against a fixed smooth amplitude is
+$O(V^{-1}\log(2V))$, uniformly under linear perturbations.
+Indeed, cover the support by finitely many small convex patches on
+which the gradient map is bi-Lipschitz, by comparison with its
+linearization at the center. Thus the area with gradient size at
+most $h$ is $O(h^2)$. Cut out gradient sizes below $V^{-1/2}$.
+On each smooth dyadic annulus of size $h$ up to one, integrate
+by parts once with $\nabla\phi/(i_{\rm c}V|\nabla\phi|^2)$.
+The differentiated amplitude costs $O(1/(Vh^2))$ including the
+cutoff. Larger gradients cost $O(1/V)$ together by the same rule.
+
+Use the angular integral for $J_m$ as in \eqref{eq:bessel}, absorbing
+the fixed angular character into the amplitude. For $z<1$ first use
+$J_m(w)=w(J_{m-1}(w)+J_{m+1}(w))/(2m)$ to extract $z$.
+At fixed angle the nonlinear phase is
+$-t\log x+t\log y+q\sqrt{xy}$, $q=-z\sin\theta$.
+Its Hessian determinant is exactly
+\[
+ \frac{(t-q\sqrt{xy}/4)(-t-q\sqrt{xy}/4)-q^2xy/16}{x^2y^2}
+ =-\frac{t^2}{x^2y^2}.
+\]
+For $z\le C_0T$ divide the phase by $T$ and apply the estimate.
+For $z>C_0T$ fix $y$ instead. Away from small neighborhoods of
+$\theta=\pm\pi/2$, integration by parts in $\theta$ saves $1/z$.
+At either center the Hessian in $(x,\theta)$ of
+$-\sqrt{xy}\sin\theta$ has determinant $y/(4x)>0$.
+It stays nonsingular on sufficiently small neighborhoods even after
+adding $-(t/z)\log x$ if $C_0$ is large enough. The estimate now
+applies with $V=z$. Finally, for a dominant linear coefficient
+integrate repeatedly in its variable in the angular representation.
+All higher phase derivatives there are $O_j(T+z)$. This gives the
+stated decay.
 \end{proof}
 
 \subsection{Two Poisson summations for the remaining terms}
 \begin{lemma}\label{lem:smallparts}
-In either piece the total off-diagonal for $L,\ell,B\le X^\delta$
-is $O_d(X^{2\rho-2+6\delta+O(\eps)})$.
+In either piece the off-diagonal with $L,\ell\le T$ is
+\[
+ \ll_d X^{O(\eps)}
+ \left(\frac{R\sqrt T}{N^{3/2}}+\frac{R}{NT}
+                    +\frac{R^2}{N^2T}\right)=o(1).
+\]
 \end{lemma}
 \begin{proof}
-Put $a'=u'_1/h_1$, $b'=u'_2/h_2$,
-$h=g/(g,a')$. The restriction $g\mid l$ forces $h\mid m_0/h_1$.
+Put $a'=u'_1/h_1$, $b'=u'_2/h_2$, $h=g/(g,a')$.
+The restriction $g\mid l$ forces $h\mid m_0/h_1$.
 Expand coprimality to $N$ by M\"obius inversion with $r_1,r_2\mid N$.
 In the explicit Kloosterman kernel this gives
 \[
@@ -575,72 +667,106 @@ In the explicit Kloosterman kernel this gives
  i\ell^2=Ax,\quad j=B'y,\qquad
  A=a'hd^2\ell^2r_1/g^2,\quad B'=b'wr_2 .
 \]
-No Hecke relation at an excluded prime is used on the expanded sums.
-Smooth dyadic blocks $x\asymp Y,y\asymp Z$ have
-$YZ\ll CX^\eps/(r_1r_2)$. For $D\mid c$ the Bessel argument is
-$\ll_d\ell RX^\eps/c=o(1)$. Its series and the four denominators
-give amplitude $\ll_d\ell X^{O(\eps)}/c^2$ including $1/c$.
-Fixed logarithmic derivatives obey the same bounds except for a
-factor $O(T)$ per derivative of the explicit phase.
-The $\ell$ cancels in \eqref{eq:sieve}. To truncate, write $I=i\ell^2$, $J=j$.
-Weil and $(I,J,c)^{1/2}\le(IJ)^{1/4}$ give the direct bound
+Here $A/r_1$ is integral since $g\mid a'h$ and $g\mid d^2$,
+and is prime to $D$. No Hecke relation at an excluded prime is
+used on the expanded sums. In a smooth block $x\asymp Y,y\asymp Z$
+write
 \[
- \frac{|S(I,J;c)|}{c}|J_{k-1}(4\pi\sqrt{IJ}/c)|
+ P_0=m_1m_2h_1hh_2r_1r_2YZ,\quad
+ V_0=\sqrt{P_0u_1u_2},\quad z_c=4\pi\sqrt{AB'YZ}/c .
+\]
+Thus $mn\asymp P_0\ll CX^\eps$ and $z_c\ll_d\ell V_0/c$.
+For modulus $D\mid c$ the amplitude apart from the Bessel function,
+Kloosterman sum and explicit time phase is
+$\ll X^{O(\eps)}/(L\ell c V_0)$, including the sieve coefficient.
+Fixed derivatives in the rescaled variables obey the same bound.
+
+For $I=Ax,J=B'y$ the Weil bound and $J_{k-1}(w)\ll_k w$ give
+\[
+ c^{-1}|S(I,J;c)J_{k-1}(4\pi\sqrt{IJ}/c)|
  \ll_k c^{-3/2+\eps}(IJ)^{3/4}.
 \]
-Here $IJ\ll_d X^{2\rho+2\delta+O(\eps)}$ and there are
-$\ll X^{2\rho+O(\eps)}$ original tuples up to sparse and divisor
-factors. Thus $c>X^{20}$ costs $O(X^{-6})$ in total.
+Indeed $(I,J,c)^{1/2}\le(IJ)^{1/4}$. Since $\rho<5/4$,
+$IJ\ll_d X^{7/2+O(\eps)}$ and there are at most
+$X^{5/2+O(\eps)}$ tuples up to divisor and sparse factors.
+Hence $c>X^{24}$ costs $O(X^{-6})$.
 
-If $c\mid A$ or $c\mid B'$, then $D\mid r_1$ or $D\mid wr_2$.
-There are divisor-many such moduli and $r_1r_2\ge D/w$.
-The trivial Kloosterman bound costs $\ll X^{O(\eps)}Cw/D^2$
-per modulus and pair of inverse indices, before the factor $1/L$.
-Otherwise let $\Phi$ be the smooth block amplitude including the
-phase and the factor $1/\ell$ but omitting the Kloosterman sum.
-At fixed $t$ the exact two-dimensional Poisson identity is
+First suppose $c\mid A$ or $c\mid B'$. There are divisor-many
+such moduli. In the first case $D\mid r_1$ and the Ramanujan sum
+has modulus at most $(B'y,c)$. Summing over $y\asymp Z$ costs
+$\ll X^\eps Z(B',c)$ by summing over divisors of $c$.
+Also $(B',c)/c\le(B',D)/D\le(w,D)r_2/D$.
+In the second case $D\mid wr_2$ and $(A,c)/c\le r_1/D$.
+Thus in both cases summing $|S|/c$ costs at most
+$X^{O(\eps)}YZr_1r_2(w,D)/D^2$.
+Use $|J_{k-1}|\le1$ and
+\[
+ \frac{YZr_1r_2}{V_0}\le
+ \frac{\sqrt{P_0}}{\sqrt{m_1m_2u_1u_2}},\qquad
+ \sum_{\substack{u\le M\\e\mid u}}u^{-1/2}\ll\sqrt M/e .
+\]
+For fixed bad parts, $(w,D)\le\sqrt{DB}$ and $B=m_1m_2e_1e_2$.
+The total, apart from $X^{O(\eps)}$, is at most a constant times
+\[
+ \frac{R}{L\ell D^2}\frac{(w,D)}{\sqrt{m_1m_2}\,e_1e_2}
+ \le\frac{R}{L\ell D^{3/2}}\le\frac{R\sqrt T}{N^{3/2}} .
+\]
+
+Otherwise let $\Phi$ include the Bessel function, time phase and
+all the amplitude just bounded. At fixed $t$ Poisson gives
 \[
  \sum_{x,y\in\mathbb Z}\Phi(x,y)S(Ax,B'y;c)
- =\sum_{z\bmod c}^*\sum_{\substack{\alpha_1\equiv Az\ (c)\\
- \alpha_2\equiv B'\bar z\ (c)}}
+ =\sum_{v\bmod c}^*\sum_{\substack{\alpha_1\equiv Av\ (c)\\
+ \alpha_2\equiv B'\bar v\ (c)}}
  \widehat\Phi(-\alpha_1/c,-\alpha_2/c).
 \]
-Integration by parts restricts the
-signed frequencies, up to arbitrary power error, to
+Both frequencies are nonzero. Rescaling the variables gives the
+linear coefficients $2\pi Y\alpha_1/c$ and $2\pi Z\alpha_2/c$,
+while the logarithms still have opposite signs. Write $U_c=T+z_c$
+and $J_c=\min(z_c,1)/U_c$. Lemma~\ref{lem:osc} bounds each transform by
 \[
- |\alpha_1|\le cTX^\eps/Y,\quad |\alpha_2|\le cTX^\eps/Z,\qquad
- \alpha_1\equiv Az,\quad\alpha_2\equiv B'\bar z\pmod c .
+ \frac{X^{O(\eps)}YZ J_c}{L\ell c V_0},
+ \qquad |\alpha_1|\le cU_c X^\eps/Y,\quad
+ |\alpha_2|\le cU_c X^\eps/Z .
 \]
-Indeed the Fourier arguments are integers minus $Az/c,B'\bar z/c$.
-Each pair per unit costs $X^{O(\eps)}YZ/c^2$. Both frequencies are
-nonzero. Put $G_0'=(A,B',c)$. Their product is $AB'$ modulo $c$
-and divisible by $(G_0')^2$, so spacing is $[c,(G_0')^2]$.
-Each product has divisor-many signed factorizations. Each pair
-determines $z$ modulo both $c/(A,c)$ and $c/(B',c)$, leaving at most
-$G_0'$ choices. Writing $G=G_0'$ gives the bound
+Outside these ranges the total is negligible by the decay estimate
+with sufficiently large order, since all scales are polynomial.
+
+Put $G=(A,B',c)$. The product $\alpha_1\alpha_2$ is $AB'$ modulo
+$c$ and divisible by $G^2$, hence has spacing $[c,G^2]$.
+Each nonzero product has divisor-many signed factorizations.
+A pair determines $v$ modulo both $c/(A,c)$ and $c/(B',c)$,
+leaving at most $G$ choices. Thus the number of terms is
 \[
- X^{O(\eps)}\left(\frac{YZG}{c^2}+
- \frac{T^2}{c}\frac{(G^2,c)}G\right).
+ \ll X^{O(\eps)}\left(G+\frac{cU_c^2}{YZ}(G,c/G)\right).
 \]
-For $c=Ds$, put $G_0=(G,D)$, $G_1=G/G_0$. Then
+Two elementary sums over $D\mid c\le X^{24}$ suffice:
 \[
- G\ll_d\ell^2w(u_1,u_2)r_1r_2,\qquad
- (G,c/G)\le G_1(G_0,s),\qquad
- G_1\ll_d\ell^2L^2(u_1,u_2).
+ \sum_c G/c\ll X^{O(\eps)}r_1/D,\qquad
+ \sum_c (G,c/G)/c\ll X^{O(\eps)}/D .
 \]
-Indeed $A/r_1$ is prime to $D$, so $G_1$ is prime to $D$.
-At primes of $L$ the remaining parts of $r_1,wr_2$ divide $L,L^2$
-respectively. Elsewhere outside $N$ only $(a',b')$ and fixed
-factors of $d$ enter. Use $(G^2,c)/G=(G,c/G)$ and
-$\sum_{s\le X^{20}}(D,s)/s\ll X^\eps$ by divisor summation.
-Thus the cost per inverse pair including exceptional moduli is
+Indeed group by $G\mid(A,B')$ and sum over multiples of $[D,G]$,
+using $(G,D)\le r_1$. For the second sum fix also $j=(G,c/G)$.
+Then $Gj\mid c$ and $[D,Gj]$ is divisible by $Dj$.
+Indeed every prime of $D$ dividing $j$ occurs at least once
+in $G$, and $D$ is squarefree. Thus $j/[D,Gj]\le1/D$.
+The harmonic sums and divisor counts cost $X^{O(\eps)}$.
+
+For the first term in the count use $J_c\le1/T$ and the first
+modulus sum. Summing over inverse indices as above gives
+$\ll X^{O(\eps)}R/(NT)$. For the second use
+$J_c U_c^2=\min(z_c,1)(T+z_c)\le2Tz_c\ll_d T\ell V_0/c$.
+The second modulus sum now gives, per inverse pair,
 \[
- \ll_d X^{6\delta+O(\eps)}(u_1,u_2)(C/X^2+T^2/X).
+ X^{O(\eps)}\sum_c\frac{J_c U_c^2}{L\ell V_0}(G,c/G)
+ \ll_d X^{O(\eps)}\frac{T}{LD}.
 \]
-All auxiliary divisor choices, blocks and small supported integers
-cost $X^{O(\eps)}$ by the sparse product estimate. Summing the gcd
-by divisors costs $O(M^2\log(2M))$, giving
-$O(X^{2\rho-2+6\delta+O(\eps)})=o(1)$ uniformly in $N$.
+Summing over the two indices costs $M^2$, and
+$TM^2/N\asymp R^2/(N^2T)$.
+All bad parts, auxiliary divisors, blocks and $\ell$ cost
+$X^{O(\eps)}$ by the sparse product estimate and truncation.
+The three exponents before $\eps$ losses are respectively
+$\omega-1/2-\sigma,-\omega/2-\sigma,-2\sigma$, all negative.
 \end{proof}
 
 \section{The remaining frequency condition}\label{sec:time}
@@ -700,7 +826,10 @@ $x=1/p$ is at least $(1+1/p)^{-1}$ and the discarded tail is bounded
 by $\sum_{j>J}(2j+1)p^{-j}$. Thus positivity is uniform for large
 fixed $J$. The mean follows from the trace estimates.
 
-For weights set $\delta=1/20$, $Y=K^{1+\delta}$, $Z=K^{1+2\delta}$.
+For weights the level-one form cannot be dihedral. A quadratic
+induction would have conductor divisible by the discriminant of
+its quadratic field. Thus the symmetric square is cuspidal by
+\cite{GJ}. Set $\delta=1/20$, $Y=K^{1+\delta}$, $Z=K^{1+2\delta}$.
 Mellin inversion of $\Gamma(u)Y^u Z_f(1+u)$ and passage to
 $\Re u=-1/2+\xi$ give
 \[
@@ -732,7 +861,9 @@ Jordan block of size three, so the monodromy correction to the
 Artin conductor is $3-1=2$, also at $2$
 \cite[Propositions 4.2, 7.1(2) and 7.2(2)]{MM}.
 Thus its conductor is $\ll_k X^2$ and central character trivial.
-Equality of lifts forces a quadratic twist by \cite[Section 4.1]{Ram}.
+The adjoint equals the symmetric square here. Equality of lifts
+forces a twist by \cite[Theorem 4.1.2]{Ram}, quadratic or trivial
+by the central characters.
 For a ramified quadratic character $\chi$ both unramified inducing
 characters acquire exponent $a(\chi)$. At a Steinberg place the
 twist likewise has exponent $\max(1,2a(\chi))=2a(\chi)$
@@ -740,7 +871,12 @@ twist likewise has exponent $\max(1,2a(\chi))=2a(\chi)$
 would violate squarefreeness. Over $\mathbb Q$ there is no nontrivial
 quadratic character unramified at every finite place.
 
-By the log-free density theorem \cite[Theorem 1.2]{TZ}, the number
+Thus the lifts are distinct, including conjugate embeddings, by
+strong multiplicity one and normalization of the first coefficient.
+They form a subset of the unitary cuspidal family in
+\cite[Theorem 1.2]{TZ} with $n=3$ over $\mathbb Q$.
+Apply that unconditional log-free density theorem at $1-5\gamma$,
+so even a zero on $\Re s=1-4\gamma$ is included. The number
 of lifts having a zero with $\Re s\ge1-4\gamma$,
 $|\Im s|\le4\log^2 X$ is
 $\ll_k (O_k(X^2)\cdot4\log^2 X)^{O(1)\gamma}=o(X^{1/2})$
@@ -771,8 +907,10 @@ By positivity and \eqref{eq:norm},
  \E(Z_f-R_f^+)_+\le
  \frac{12\#\mathcal B}{(k-1)\varphi(N)}+\E|P_f-R_f^+|+o(1).
 \]
+Here on $\mathcal B$ we used $(Z_f-R_f^+)_+\le Z_f$.
 The two means agree up to $o(1)$ so the negative part has the same
-upper limit. This proves the lemma uniformly.
+upper limit. This proves the lemma uniformly. In particular no
+pointwise lower bound for the symmetric square at one is required.
 \end{proof}
 
 \section{Marked diagonal and the common moment}\label{sec:marked}
@@ -834,12 +972,14 @@ $X_1^{-i}Y_1^{-j}Z^{i+j-|A|-|B|}$ by $t_{ij}$. For $A=B=(2)$
 the four entries $t_{00},t_{20},t_{02},t_{22}$ are $7,-1,-1,1$.
 
 \subsection{Justification of the limit}
-Start both Mellin lines at $c_0=(1+\xi)\delta$ with
-$2\lambda(1+\xi)<1$ and $\delta$ sufficiently small. Move $s$ to
-$-\delta$ with $\delta<1/4$. Absolute convergence initially follows
-from the common product condition and the positive Mellin lines.
-The denominator arguments and marked prime sums stay strictly
-to the right of one. The pole at $2s=-\alpha-\beta$ is canceled by
+Start both Mellin lines at $c_0=(1+\xi)\delta$ with $\xi>0$,
+$2\lambda(1+\xi)<1$ and $0<\delta<1/4$ sufficiently small.
+The common product condition gives absolute convergence as we
+move $s$ from $2$ to $c_0$. Continue to $-\delta$ using
+\eqref{eq:zeta}. The denominator arguments and marked prime sums
+stay strictly to the right of one, since $c_0-\delta=\xi\delta$
+dominates the shifts. The only possible zeta pole at
+$2s=-\alpha-\beta$ is canceled by
 $G$. No gamma pole intervenes even at weight two. Stirling, the
 Gaussian and the product bounds give error
 $\ll C^{-\delta}M^{2c_0}P^\eps=o(1)$ for sufficiently small $\eps$.
@@ -966,6 +1106,9 @@ differentiation. This gives the moment in Lemma~\ref{lem:count}.
 
 Since $0\le S_f/\NN_f\le1$, Lemma~\ref{lem:weights} transfers the
 count to $Z_f$ with limiting loss at most $2\epsilon_0$.
+Indeed the two averages before normalization differ by at most
+$\E|Z_f-R_f^+|$, and the normalizing masses both tend to one.
+This argument transfers only the bounded ratio of counts.
 For levels \eqref{eq:norm} gives equal weights directly. For weights
 take $H_0(y)=yH_1(y)$ where $0\le H_1\le1$ equals one on
 $[1+\xi,2-\xi]$. Then $k/(k-1)=1+O(1/K)$ and the omitted fraction
@@ -1000,10 +1143,18 @@ to the sign of each rational sum. Adding the tail gives $D_+<1$.
 The rational lower comparison is
 $\sum_{j=1}^{40}(1-D_+)^j/(jr)$. Table~\ref{tab:rates} and the next two comparisons prove
 Theorem~\ref{th:A} and the family assertion of Theorem~\ref{th:B}.
-In particular the 67 coefficients use $\vartheta=1-2\cdot10^{-14}$.
-For Full, $(1+2\omega)(1/2+\lambda)<1$ at $\omega=10^{-10}$
-and hence for every smaller fixed positive exponent. The same
-comparison applies throughout, with no bounded-height conclusion.
+For High and Mid we retain all nondecreasing lists and powers
+with $p+|A|\le6$. Deep uses $p+|A|\le10$, giving 97 coefficients.
+For fixed trial parameters we solved the stationary equations
+through $n=36$ subject to $\sum_p c_{\emptyset,p}=1$.
+We rounded the coefficients and corrected the last unmarked one
+to preserve this identity. The comparisons use the displayed
+rational parameters and the longer sum through $n=66$.
+The weight row uses $\vartheta=1-2\cdot10^{-15}$.
+For the level row of Deep the slack $1+\omega/2-\rho$ is
+$10^{-11}+32\cdot10^{-21}$ at $\omega=10^{-10}$ and increases
+as $\omega$ decreases. Keep the exponent fixed throughout each
+limit. Neither a bounded height nor an effective onset follows.
 
 \subsection{Separation in length and height}
 Keep the eight Square coefficients unchanged. The same rational
@@ -1011,18 +1162,24 @@ upper sums and logarithm comparisons give
 \[
 \begin{array}{c|ccc|cc}
  \vartheta&r&b&D_+<&\omega&\rho\\ \hline
- .327&2.44146&1.093605&.999459013045&.2535&.9998945\\
- .3267&2.466&1.0938&.999986594400&.25374&.999986858
+ .327&2.44146&1.093605&.999459013045&.4068&1.2033236\\
+ .3267&2.466&1.0938&.999986594400&.40722&1.203608774
 \end{array}
 \]
 The rates exceed $.00022164$ and $.000005436$, respectively.
 Both lengths are below the global single-piece threshold proved
 below. The height comparison is distinct. Admissibility requires
-$(1/2+\omega)(1+\vartheta)<1$. At $\omega=.2535$ this still
-holds for $\vartheta=.32704814$. At $\omega=.25374$ even
-$(.5+.25374)(1+.32704812)>1$, excluding every single piece
-with a positive guarantee in our range. Thus the second row
-separates the height ranges as well.
+$(1/2+\omega)(1+\vartheta)<1+\omega/2$.
+Consequently the supremum of heights for a positive single-piece
+guarantee, expressed as an exponent, satisfies
+\[
+ .4068<\frac{1-\vartheta_*}{1+2\vartheta_*}<.40684.
+\]
+In particular $\omega=.25374$ and even $.4068$ allow
+$\vartheta=.32704814$. At $\omega=.40722$ even
+$(.5+.40722)(1+.32704812)>1+.40722/2$.
+The second row separates the two height ranges with the same
+linear detector and within the same moment theorem.
 
 \subsection{Variational formula}
 Keep only $P=P_\emptyset$. Write $w(v)=e^{rv}(1-bv)$,
@@ -1231,10 +1388,10 @@ $\Delta_B=\inf\{a\in(0,1]:C_B(a)<2\}$. The bracket in Theorem~\ref{th:C} follows
 series through indices 12 and 13 for $\cos z$ and $\sin z/z$,
 $z^2=a^2/2$. In particular the bandlimited guarantee at $.55$ is zero.
 
-\subsection{Two admissible kernels}
-Following the spectral sign relaxation in \cite{CGL}, use the two
-integer arrays in Appendix~\ref{app} with $(a,k)=(1/2,32),(.55,16)$,
-$h=a/k$, $s=\sum_j a_j$. Set
+\subsection{One admissible kernel at two scales}
+Following the spectral sign relaxation in \cite{CGL}, use the cosine
+array in Appendix~\ref{app} with $k=40$, $h=a/k$, $s=\sum_j a_j$.
+Set
 \[
  F(x)=\sinc^2(hx)\sum_j a_j\cos(2\pi jhx)/s .
 \]
@@ -1247,21 +1404,20 @@ the real axis put $2y-1=\cos(2\pi hx)$ and expand
 \]
 by taking the real part of $(\sqrt y+i_{\rm c}\sqrt{1-y})^{2j}$.
 Elevate to the largest degree by powers of $y+(1-y)$ and bisect
-as above. Positive covers have 81 and 91 leaves, depths 12 and 13.
+as above. The positive cover has 245 leaves and maximum depth 16.
 Integrating the hats, including the last half hat, yields
 \[
  C_a(F)=\frac{a_0/h+h(a_0/3+\sum_{1\le j<k}ja_j+(k/2-1/6)a_k)}s .
 \]
-The resulting guarantees are
-$4023812431225/9600001152192$ for multiplicity at most two and
-$41117981293/10560000202752$ for simplicity under $\PC(.55)$.
+The resulting guarantees are $50298773956753/120000000208440$
+for multiplicity at most two at $a=1/2$ and
+$26771466873253/6600000011464200$ for simplicity under $\PC(.55)$.
 
-Keeping either array fixed and taking $h=a/k$ preserves both signs
-for every $a$. For the first array the displayed cost is above two
-at $.54865701$ and below two at $.54865702$. For the second the
-corresponding pair is $.54869835,.54869836$. By continuity the first
-comparison gives $\Delta_A<.54865702$. These crossings concern the
-two witnesses individually.
+Keeping the array fixed preserves both signs for every $a$.
+The cost has the form $p/a+qa$ with $0<q<p$. It is above two at
+$.5486444615$ and below two at $.5486444616$. By continuity
+$\Delta_A<.5486444616$. The lower endpoint of this crossing
+brackets only the root for this particular array.
 
 \subsection{Periodic dual bounds}
 Use a mesh $h=a/k$, period $L=2nh$ and the following parameters.
@@ -1269,8 +1425,8 @@ The last column is a strict lower bound for the finite comparisons.
 \[
 \begin{array}{c|rrrcc}
  a&k&n&\text{divisor}&c&\text{margin}\\ \hline
- 1/2&8&160&10^{10}&2.1601850129&9\cdot10^{-6}\\
- .5475&6&54&10^8&2&9\cdot10^{-7}
+ 1/2&12&240&3\cdot10^{10}&2.1606822658&9\cdot10^{-7}\\
+ .5483&12&240&3\cdot10^{10}&2&9\cdot10^{-7}
 \end{array}
 \]
 Divide each dual array by its divisor to obtain
@@ -1313,13 +1469,13 @@ converge uniformly and $H$ is integrable. Hence
 \[
  0\le H(0)+\int Hp\le C_a(F)-c\int H=C_a(F)-c .
 \]
-The two rows give $(3-C_A(1/2))/2\le.41990749355$ and
-$C_A(.5475)\ge2$. By monotonicity this proves the claimed lower
+The two rows give $(3-C_A(1/2))/2\le.4196588671$ and
+$C_A(.5483)\ge2$. By monotonicity this proves the claimed lower
 bound for $\Delta_A$ and completes Theorem~\ref{th:C}. The exact
 infimum remains undetermined.
 
 For comparison one can already separate the thresholds using
-only the half-window dual and the extended-window cosine array.
+only the half-window dual and the cosine array.
 Write $h_0=H(0)$. Since $F\ge0$, $H(u)\le h_0$. Since $\int H=1$
 and $H$ is nonpositive outside the window,
 \[
@@ -1330,7 +1486,7 @@ For $a=.537$ set $t=2a$. Then $G(x)=F(x/t)$ has transform
 $tH(tu)$ and belongs to $\mathcal A_{1/2}$. If $C_a(F)<2$, then
 \[
  C_{1/2}(G)=C_a(F)/t+(t-1/t)h_0
- <2/t+(t-1/t)\frac{2-a}{1-a^2}<2.1601850129,
+ <2/t+(t-1/t)\frac{2-a}{1-a^2}<2.1606822658,
 \]
 a contradiction. This gives the weaker $.537\le\Delta_A$ without
 a second dual array.
@@ -1340,21 +1496,27 @@ a second dual array.
 All decimals here are rationals. The column $q$ is a strict lower
 comparison for \eqref{eq:rate} in units of one. The names describe
 arrays only. In particular Prime and Average both work level by level
-for squarefree levels. The first four heights have exponents
-$.0001,.0005,.05,10^{-10}$ respectively. Full also works for weights.
+for squarefree levels. Rows with an exponent use the level aspect.
+The remaining rows use the weight aspect throughout $0<\omega\le1$.
 \begin{table}[ht]
 \centering
 \caption{Strict interior comparisons}\label{tab:rates}
-\begin{tabular}{@{}lrrrr@{}}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Profile&$\lambda$&$r$&$b$&$q$\\\midrule
-Square&.1665&2.44146&1.093605&.00538410\\
-Average&.249&1.950645&1.086126&.12538798\\
-Prime&.4&1.439613&1.063774&.28211298\\
-Full&.499999999&1.231025&1.045836&.3601484424\\
-Single (6)&.499999999&1.2419585&1.0427636&.35626857391\\
-Two&.499999999&1.230976&1.045845&.36014175\\
-Wide&.49999999999999&1.231025&1.045836&.36014844462\\
+Profile&$\omega$&$\lambda$&$r$&$b$&$q$\\\midrule
+Square&.0001&.1665&2.44146&1.093605&.00538410\\
+Average&.0005&.249&1.950645&1.086126&.12538798\\
+Prime&.05&.4&1.439613&1.063774&.28211298\\
+Full&$10^{-10}$&.499999999&1.231025&1.045836&.3601484424\\
+High&.05&.4318181818&1.36566005&1.05821669&.3086669648\\
+Mid&.2535&.2476775&1.95765&1.08629&.1237222874\\
+Mid&.25374&.247519&1.95765&1.08629&.1235216369\\
+Deep&$10^{-10}$&.49999999984&1.231024955&1.045836005&.36014844451\\
+\midrule
+Single (6)&--&.499999999&1.2419585&1.0427636&.35626857391\\
+Two&--&.499999999&1.230976&1.045845&.36014175\\
+Deep&--&.499999999999999&1.231024955&1.045836005&.3601484446236\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1365,11 +1527,11 @@ Wide&.49999999999999&1.231025&1.045836&.36014844462\\
 Comparison&Exact certificate\\\midrule
 Single-piece threshold&$32704812<10^8\vartheta_*<32704814$\\
 Single-piece ceiling&$10^{10}\mathcal U\le3562685747$\\
-Relaxed threshold&$54750000\le10^8\Delta_A<54865702$\\
+Relaxed threshold&$5483000000\le10^{10}\Delta_A<5486444616$\\
 Bandlimited root&$5501939647<10^{10}\Delta_B<5501939648$\\
-Half-window cost&$10376189297063/4800000576096$\\
-Dual lower bound for cost&$21601850129/10^{10}$\\
-Extended-window cost&$21078882424211/10560000202752$\\
+Half-window cost&$129701226355907/60000000104220$\\
+Dual lower bound for cost&$21606822658/10^{10}$\\
+Extended-window cost&$13173228556055147/6600000011464200$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1401,13 +1563,13 @@ Indented continuations belong to the preceding line.
 -        85246163 2890 14023991 56824 610016 60116
 \end{verbatim}
 }
-\par\smallskip\noindent\textbf{Two}\nopagebreak
+\clearpage\noindent\textbf{Two}\nopagebreak
 {\footnotesize\begin{verbatim}
 -        130249504 -53531814 20564726 2839432 -121848
 2        -92593904 14191290 -5081549
 \end{verbatim}
 }
-\clearpage\noindent\textbf{Full}\nopagebreak
+\par\smallskip\noindent\textbf{Full}\nopagebreak
 {\footnotesize\begin{verbatim}
 -        180902205 -216249552 212062982 -93489324 15889228 884461
 2        -585326726 1117258454 -906182752 329627971 -46106520
@@ -1422,109 +1584,203 @@ Indented continuations belong to the preceding line.
 6        -4498418825
 \end{verbatim}
 }
-\par\smallskip\noindent\textbf{Wide}\nopagebreak
+\par\smallskip\noindent\textbf{Deep}\nopagebreak
 {\footnotesize\begin{verbatim}
--        204167940 -322608721 373618589 -110372160 -221936586 312009075
-         -178659380 48721474 -4940231
-2        -1162971777 3236170161 -3615244630 1327916656 638888071 -665603214 149889072
-2,2      4510409743 -10859800173 9022211766 -2502056371 -25291433
-2,2,2    -6119948178 8628861375 -2849494575
-2,2,2,2  1161260395
-2,2,3    42489264175 -31993740175
-2,2,4    -43209325761
-2,3      -38860256048 75436752190 -44738544197 7079823286
-2,3,3    -50537356300
-2,4      111171083636 -150912814546 47700644902
-2,5      -204685220174 146555040408
-2,6      184557945684
-3        6218094060 -16745683580 16317804058 -5139145417 -1244709987 762690302
-3,3      65988250982 -90441583848 28977948317
-3,4      -259180725468 187994507068
-3,5      246014742859
-4        -26300095032 60840172243 -47256883624 10709638268 1041553341
-4,4      130500117819
-5        87369923923 -160345915671 86363026521 -10580942479
-6        -213365771832 272132343351 -77323179473
-7        325246060348 -220739391356
-8        -209431477031
+-         210804800 -360713372 444404062 -101451931 -461561956 730175581 -534643321
+          211633153 -41265343 2618327
+2         -1421365633 4433713666 -5437453763 1568949390 2958626838 -3386418552
+          1402822074 -209823442
+2,2       7448193073 -21059916313 20551530936 -5314806589 -2825982527 1345920339
+2,2,2     -16542508975 31590877318 -17400397606 1974795434
+2,2,2,2   9152702823 -6289053963
+2,2,2,3   -43493421513
+2,2,3     171719035699 -224126105001 62515855566
+2,2,4     -345384570307 224843022778
+2,2,5     336962864465
+2,3       -79365992237 188831390556 -142658684958 24812462035 7171815046
+2,3,3     -406019494631 268197509754
+2,3,4     831209141484
+2,4       298872712315 -543840761896 272887466824 -19867613946
+2,5       -818675516041 991277362594 -234813292443
+2,6       1474788495420 -863581492438
+2,7       -1308305605862
+3         8691572505 -26586369794 28824439754 -6433058056 -10974515579 8441172583
+          -1794454056
+3,3       178004312632 -328291369056 169510410656 -14617708185
+3,3,3     162254246756
+3,4       -1040976870580 1295623571355 -328540889720
+3,5       1962796524903 -1204800650070
+3,6       -1824961413983
+4         -43188717349 116227361835 -101942825980 11869347210 25402342575
+          -9332966606
+4,4       1042531485799 -649158339061
+4,5       -2009320382900
+5         176550582405 -388303145972 242918044384 2532678261 -30614832931
+6         -568880472367 921314672740 -328929159026 -41223048024
+7         1316466831531 -1321337539881 133900587636
+8         -1855089697969 739277784751
+9         1063385412537
+\end{verbatim}
+}
+\clearpage\noindent\textbf{High}\nopagebreak
+{\footnotesize\begin{verbatim}
+-         162026204 -142858626 95826134 -685525 -20420938 6112751
+2         -373458276 476627974 -192710473 6633312
+2,2       289301458 -150266867
+2,3       -514649062
+3         976086289 -998368302 194510479
+4         -1706954021 802835857
+5         1334919983
+\end{verbatim}
+}
+\par\smallskip\noindent\textbf{Mid}\nopagebreak
+{\footnotesize\begin{verbatim}
+-         134622223 -75498112 45942793 766987 -7949251 2115360
+2         -197276482 219124977 -80184861 2601888
+2,2       137967742 -71141002
+2,3       -264677967
+3         463129096 -437906722 85333868
+4         -738816687 361857462
+5         558266929
 \end{verbatim}
 }
 \subsection{Cosine and periodic data}
 Read each array across lines, retaining zeros.
-\par\smallskip\noindent\textbf{Half-window cosine array}\nopagebreak
+\par\smallskip\noindent\textbf{Cosine array}\nopagebreak
 {\footnotesize\begin{verbatim}
-3125625446 6221105433 6142978306 6026122284 5876483353 5699001562 5498629093
-5283070251 5055800036 4820183728 4580710612 4340211378 4101960524 3863146347
-3621921954 3381391757 3142664673 2906181526 2671582758 2438888075 2209258339
-1983935984 1761163094 1541907452 1327334643 1119074410 918891332 727838603 549039169
-384694773 236709345 107336353 0 -75175544 -120066036 -142458498 -147070729 -138105691
--118474429 -94349739 -69175672 -44303917 -22571476 -6855663 0 0 0 0 0 0 0 0 0 0 0 0 0
-0 0 0 0 0 0 0 0 -1709119 -7572457 -15938392 -26073697 -36621943 -47446009 -56671640
--63156432 -67208539 -68721527 -66306731 -58199722 -44434034 -30336754 -18168166
--8613764 -2672134 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -156971 -206608 -64838 0 0 0 0 0 0
--802112 -3400957 -6345255 -8405506 -9651196 -9495054 -7810013 -4108345 -1147510 0 0 0
-0 0 0 0 0 0 0 0 0 0 -535256 -834537 -744087 -698332 -255219 -25948 0 0 0 0 -316731
--189346 0 0 0 0 0 -735503 -1544798 -1402896 -566095 0 0 0 0 0 0 0 0 0 0 -387829
--430167 -466632 -625207 -734478 -933973 -881677 -708030 -535001 -289397 -202725 -10949
-0 0 0 0 0 -98131 -130756 0 0 -141416 -263228 -89428 0 0 0 0 0 0 0 0
+25006149137 49854652007 49439409511 48808250077 47994665585 47023049653
+45909005827 44673504576 43340582340 41940702828 40479020819 38970959697
+37440442652 35904752742 34369583487 32837653003 31305507259 29756704813
+28207986099 26666772149 25136188313 23616368937 22108713144 20610000183
+19117653426 17647281641 16198664719 14767929821 13355123708 11962204985
+10590229457 9252199507 7957724033 6705565890 5508445478 4376355716 3318752703
+2342048620 1454908534 668485420 0 -502085265 -843194453 -1048756025 -1151325558
+-1174151563 -1129852632 -1028460561 -889309136 -733149076 -571543343 -410227225
+-257484928 -132560761 -48388567 -5930790 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 -6769741 -32655908 -80196592 -140412627 -205188349 -268268622 -334698296
+-395544778 -449498166 -490660943 -517635556 -534021223 -535088403 -509861413
+-452198840 -368420029 -275842972 -188637519 -113478229 -56798862 -19037143 -405835
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -551498 -564139 0 -1343034 0 0 0 0 -230649
+0 0 -1820511 -11387847 -26099936 -45345686 -63146226 -77552292 -85290503 -83180066
+-72866862 -48571301 -24884571 -7679212 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -990978
+-3762110 -6268275 -6672705 -4814271 -2241956 -97221 0 0 0 0 0 0 0 -656886 -1922128
+-2155408 -2295556 -1517426 0 0 0 -3449944 -9310900 -12670269 -11601892 -4980356 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 -3030561 -4123712 -5102587 -7252518 -9248700 -10929797
+-9332290 -6794172 -2369243 0 0 0 0 0 0 0 -18736 0 0 0 -155085 -741196 0 0 0
+-1493408 -3065509 -1824477 -765074 -20401 0 0 0 0 0 0 0 0 0 -1500874 -463741 0 0 0
+0 0 -871184 -1733290 -4031109 -5153861 -4582125 -3547678 -3146702 -2417749
+-1579319 -845559 -190995 0 0 0 0 -10932 -191632
 \end{verbatim}
 }
-\clearpage\noindent\textbf{Extended-window cosine array}\nopagebreak
+\clearpage\noindent\textbf{Half-window periodic dual array}\nopagebreak
 {\footnotesize\begin{verbatim}
-625121414 1229123037 1175640329 1099434062 1011184147 916864648 821097131 724961075
-628698986 534052542 441576672 351785193 265245478 183910954 109753090 47189747 0
--24748087 -30161155 -23716700 -13270259 -4408358 0 0 0 0 0 0 0 0 0 0 0 -1046787
--4530208 -9087747 -12946481 -14180600 -12212545 -6563284 -1987971 0 0 0 0 0 0 0 0 0
--122210 0 0 0 -22164 -1061415 -1830227 -1560929 -362457 0 0 0 0 0 0 -304367 -422675
--461644 -211094 0 0 0 0 -43388 -233869 -141692
+28578203053 0 0 0 0 12600883 0 176399323 201200916 436959845 75814986 55769301
+27005611208 0 0 0 0 0 0 67139745 47292127 569168276 431905847 0 24094160345 0
+86691965 0 32153075 63325071 0 0 593535740 674025802 810895300 81743206
+20744669099 0 61924246 0 234530880 0 20575119 26504440 149614084 1028975178
+1127289325 585379149 17183792580 0 0 30129600 114554336 179247704 0 0 102288562
+986459635 1532716432 1221700141 13623796526 122707816 53085443 0 363178473
+194194107 276590825 0 0 1007092402 1619502777 1832961006 10112731757 51884939
+75974494 0 537211865 2603626 777851879 80163589 0 892808725 1904693683 2931957198
+7420159643 79610744 103181556 0 432030028 122908721 853049097 302882830 0
+520580488 1931821272 4017608059 4636632517 208229387 205589210 301910942 266950486
+0 1458714803 730563972 73680100 393102226 2162688202 5110452836 2954781422
+188564534 299583561 181050154 85949110 18998218 1300268900 819047353 23214170
+90633352 2589978176 6406245484 1605497566 94434896 699939960 308987504 0 41707183
+1371940978 1161579126 172647903 0 2834675884 7180848061 769766274 133908673
+621797317 466560371 0 0 1077929238 1405722899 0 1137879 3118678785 8155184376
+159924502 0 1061363889 725537104 71863227 102887079 756439122 1487305356 121479732
+0 3467220143 8297443733 0 0 1101443858 997083341 222479463 30405194 600444396
+1669229813 30932879 2039632 3661107860 8050139309 0 0 1413679507 1321373714
+376087322 217997082 385000667 1647372504 141021973 221361634 3779761432 7623969315
+152049958 38083516 1572320108 1561190811 330463832 201405744 94963904 1727390454 0
+555661571 3947061106 6583463960 400070660 379073668 1920616941 1742872380
+376562507 289078961 199454199 1565430289 65600189 858458816 3849880956 5535396657
+595057419 804829938 2401759695 1701924007 227597216 385606682 0 1125927910
+80624152 1344120881 3785396029 4238982051 763085980 1850350130 2878501502
+1717423760 209988937 503345114 22013653 975710532 66820638 1562002359 3270533227
+2933699020 385678000 0 0 0 0 0 7323197997 3209742871 18638613028 2407830637
+17767807726 53036099437 0 0 0 0 0 0 0 0 29928096786 20878785074 4501726548
+105356796727 3014830242 0 0 217983490 0 0 0 0 0 47528641496 0 162555156297 0 0 0
+6159645361 0 0 0 0 4597145481 41377761045 12842982173 207214632786 3238719362 0 0
+0 17958933951 0 0 0 0 40441481980 23573181369 250885340168 0 1998315349 0 0
+7392813536 14786889891 0 0 0 23954803386 43740664093 292693187105 5896091743 0
+2914831132 4048883215 0 22781200437 1546590764 1455616787 1232481904 13689008937
+46670720327 311831628033 1428787827 6447609033 0 6077115263 5623508188 11983248724
+21854438480 27359015 1778640356 10518324277 62603380654 306532152971 12012982611
+5869169904 8225252070 0 8696507369 8629721944 14578562594 12063401985 0 0
+68705728881 293018537064 4686724410 4187337982 17880843508 12303027163 13530818892
+0 17384431231 30522335073 8420669050 3837287499 63227753388 254438888423
+2647618178 8385100642 13611495801 30603233055 5933714273 1661720464 9010627222
+38604844795 11306988797 4851923280 71675448516 210801866776 0 0 24066469077
+54717742484 0 0 8231817654 44860974586 28211739340 0 81795479291 149896483202
+4805721716 1140796154 7869076311 78018203669 0 1923504571 1810960574 49195326761
+34270887261 5564149714 82571554105 109548336633 113177466 1243890474 7691236305
+89239272343 1611119033 10702279859 0 40573521022 45358734504 8602577437
+84577143142 80032606821 0 0 0 92819093936 11127019450 9348079164 3193468295
+35519677701 50109582768 7563512721 81289513097 48669685604 10099216379 1796275941
+0 81402447535 28980881572 18851170574 10340164296 25082199447 56860229579
+7111315943 70585458245 32997004333 18865135300 0 7634496971 59318035857
+42553427725 24222303598 10155073766 25158091814 57655469113 4262820663 60120006355
+19713584380 30353468285 4315518370 10386423499 43676562404 54868329709 31408320268
+15073322345 30841004363 62291880290 1748042978 41462165418 9705545874 42654088645
+0 21166796707 22391818330 57551569602 37914738951 17974409344 27331925425
+63903419643 8768160398 36270029371 1802251406 48620838231 64820467974
 \end{verbatim}
 }
-\par\smallskip\noindent\textbf{Half-window periodic dual array}\nopagebreak
+\clearpage\noindent\textbf{Threshold periodic dual array}\nopagebreak
 {\footnotesize\begin{verbatim}
-9477958952 0 0 0 87823068 34629514 8904980 4208912 9118724629 0 0 0 0 236692715
-42945712 154105286 8411756853 0 0 31325284 0 61559427 0 204390072 7478723984 648825 0
-73927480 0 95318296 116217375 366042434 6499672977 0 37060691 79975348 0 41698800
-91901928 523274662 5436834911 0 0 11373080 81046741 0 0 616251045 4351765747 0 0
-212892830 68132070 0 47495576 715248128 3372100113 76053881 0 123397396 108161361 0
-3403624 796962361 2347810112 199328917 0 55146468 140145790 0 0 836547369 1705952452
-189208528 88634327 59817061 84488259 71644615 125796047 846850938 1042139429 243213129
-194878409 8088447 97186989 0 234735479 734078995 473156347 276670664 328525721 0
-126300711 104458321 373041227 740933187 194258657 196416405 451582504 0 116812465
-117371947 510900097 736875034 0 151149351 571477047 22337432 18626413 17753798
-653542872 694695693 0 108304104 671376926 56366072 71165390 108233584 841707402
-614581776 9595906 61640192 711111407 51514485 166437954 4664958 812114038 608043096
-194252504 0 803130115 63832791 137333445 37091966 903503745 463365488 281162035
-34291496 856493853 152399846 211438019 53754398 892779722 300592011 394842823
-144741985 835806064 65685925 240329726 58087274 868240392 255608308 209147677 0 0 0 0
-4869316530 4513464364 13488107877 921536721 0 0 0 0 264800186 9146122396 19162717576
-1062906399 0 118230862 0 0 815851946 11893849600 32693712417 0 0 1468228053 0 0 0
-8120470023 46199744134 0 0 0 3307384295 0 0 6927915640 59085260958 0 2127745842 0
-4792907648 2124829862 0 4645887503 73271212502 462162748 3640312999 1907325953 0
-4855730022 2132447252 650270356 82497003731 1689137102 4921637900 2100424495
-2589317892 4764259975 3925351341 971746686 88577394266 4421709607 3849787913
-7513040487 686859490 5476845600 6991151534 0 94403616171 1378794623 4150823750
-12398966215 0 4687124531 8690340949 0 96249093546 1097499893 3671262420 15699598780
-2217775511 2559063420 11569835995 0 100391148543 0 1707701480 21092855504 2369520610
-1396446201 10060693346 1723405869 96979886909 104370993 280885090 24291239710
-5627698506 0 8692998682 5542749078 89866230670 1197494562 0 26230300075 6932570818
-2084988160 10379054605 5540990600 84368972656 0 0 28880213235 7565960621 1004448930
-9676802365 6199869090 74433741022 2216628368 2346088558 29416146987 9448686202
-135444610 9954841140 12978185329 61496558329 0 8868995308 28697481159 8406193290
-2483327198 9585031351 14616907662 51839861721 407939564 14024434625 27944764427
-7801064692 358277808 9936531202 19769105794 40407791522 121842666 21519297055
-25454690911 10449240564 0 9187578992 24103423376 29370047962 0 21601850129
-\end{verbatim}
-}
-\par\smallskip\noindent\textbf{Threshold periodic dual array}\nopagebreak
-{\footnotesize\begin{verbatim}
-92945183 0 0 1371478 3272950 11960 91964499 0 0 0 7850025 2516596 84641901 0 0 0
-10757862 727275 79372253 2228876 1233766 0 15705621 3685174 74095888 1349566 255465 0
-16373204 1988071 69488703 3600603 3620585 0 16715895 4194404 67577169 3142276 4633740
-357749 15683231 2664913 64678784 2894994 8867274 0 11319642 4993780 32915562 0 0 0
-39391631 82437837 9217401 0 0 0 33326702 77302585 28189502 9110015 0 0 22595936
-139783241 0 0 0 0 0 100965399 12578483 3258082 48960585 0 0 130956826 0 0 25741018
-21594071 0 78651418 0 6957183 53018578 25991816 275100 71525084 19311621 23869779
-29522083 42493063 30958866 19799799 0 200000000
+28289833815 0 0 0 0 23445405 0 191684408 184575325 537853417 104181024 74158974
+26397425211 0 0 0 0 0 0 77029950 69074316 722578339 467732464 0 22956192810
+3930138 89729698 0 22007624 76402309 0 0 670397319 1022256366 770742009 0
+19037410089 0 71407959 0 254105722 0 16432178 53480848 194953685 1676179116
+980965574 456231944 14977766574 0 0 0 24503030 219028573 0 0 130284991 1870487889
+1175136056 1024316332 11012168653 100876707 46460817 0 412519665 183809068
+335656099 0 0 2126886067 1000969575 1679482186 7345439715 1705015 8519551 0
+552112507 5351961 697185208 74139418 0 2118432858 1061040884 2851215097 4724055789
+0 16508775 0 431792944 95953130 828783470 283627124 0 1708643458 897153299
+3986729243 2258048116 130757398 0 221495470 310797194 0 1360684366 813871260
+38550444 1385707239 902993898 5122296932 1105324400 1958322 173455885 37677007 0 0
+1389938897 1265035497 9652937 753562883 961134410 6259016478 369750672 0 307283482
+229753518 17340681 69776108 1596774413 1932631256 71175953 329740184 947826391
+6780979072 0 0 340218490 287612402 0 0 1648219702 2581001289 95861375 94482670
+847560116 7226965893 0 1298158 358334015 515654869 38335698 122035395 1480850779
+3167433969 447611151 0 1075516927 6838852228 0 43138498 280778742 928662281
+236632233 87157796 1259540541 3702631647 708009919 0 879742001 6301890098
+257800712 0 102987738 1315337605 407470048 550254612 946690845 4003415898
+996709784 282147662 953701724 5339519299 530521051 0 112978347 1610658331
+659303865 839250016 404362690 4175524937 1173946862 571755233 687285681 4236857272
+659099813 66166533 10282472 1970612304 1094112192 1587650583 264729242 3925337008
+1284579450 1138904549 515443138 3174351014 752217246 56481949 0 2025455953
+1379582642 2066853028 0 3806439989 1437633777 1426028747 222542340 2182468723
+662754254 603097270 0 2055360991 1552551678 2739731630 9635635 3237439537
+1592251968 1915020449 76973988 1111265178 299288976 0 0 0 0 0 7667569195
+4092033178 21519113894 3530889009 17582171177 58755751091 0 0 0 0 0 0 0 0
+31589940223 25415648523 2649247019 115836591159 3053169591 0 54589293 396114213 0
+0 0 0 0 52117163085 0 178448309546 0 0 0 6258609921 0 0 0 0 3662915152 42511115360
+16027333624 227013424461 2798004261 0 0 0 20535282752 0 0 0 0 38075318311
+33520400781 271451071676 0 2568167778 0 0 4570674424 17692803396 258767199 0 0
+18877810562 61802930557 307080565241 4868913761 0 4037885314 3227994058 0
+21121190186 10238686225 1286102304 982522799 8310845751 74023275017 315172895939 0
+6888949246 0 4259006657 6441094813 11546781370 28794853907 3500753853 0 7104286450
+100002392787 295267740304 8057285955 4184954379 10717996011 0 7588597360
+7572601163 26208275844 14381184075 0 0 119417299753 263563053766 0 3426777843
+13596887203 15614901939 14238160943 0 27116481196 23145617052 10587557421
+7053023719 134293672370 207211598298 0 3109204434 11440025207 33013091244
+4812769323 0 19640037507 24197106190 18226627995 8956812721 160963440513
+148692316177 0 0 9091177672 61394157819 0 0 10469774880 24748662628 34017729814 0
+188994247095 87256167346 0 0 0 83131078971 1337308170 4289827258 0 18715300564
+40582861354 1225093998 194093844504 50598127621 382168722 0 0 91739758469 0
+14006920272 0 5738741517 44033616729 2653258207 202766532802 22370630057 0 0
+1730612998 97511495575 7714759441 7511835823 1953206913 682613684 42346508146
+2653619124 192914374189 6486637628 4593116026 6844007269 0 92457668004 14391527323
+16542231118 3260693021 0 35998734594 6186760758 185325115280 0 7666385840
+11764523198 20287879623 70446238839 16958500951 13537330191 0 6066046751
+35961603842 0 162193459831 7098510143 9660870810 20005514686 39588128008
+58807307541 13853884832 21726126065 0 2262693738 33668562706 12719108646
+131277319754 8414581888 23706684624 13668256032 69708914892 39951942902
+13880867943 18361292661 1190740715 10030879815 20537160713 24869418472
+100152949417 15166831898 27489773950 60000000000
 \end{verbatim}
 }
 \section*{Data and Code Availability}
@@ -1537,7 +1793,10 @@ zero ordinates or external numerical datasets are required.
 omoriray is the sole author and takes full responsibility for this paper.
 OpenAI and Gemini assisted with mathematical research, drafting,
 internal adversarial auditing and computational verification.
-The finite certificates verify arithmetic comparisons.
+The analytic arguments use the stated classical and automorphic
+results. Numerical optimization supplied candidate coefficients.
+All finite inequalities are checked separately with exact arithmetic.
+These checks do not verify the analytic estimates.
 
 \begin{thebibliography}{99}
 \bibitem{AT} N. Andersen and J. Thorner,
