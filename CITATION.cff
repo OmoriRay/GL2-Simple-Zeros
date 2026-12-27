@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the public preprint using this metadata."
+title: "Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions"
+authors:
+  - name: omoriray
+version: 1.1.1
+date-released: 2026-12-27
+preferred-citation:
+  type: unpublished
+  title: "Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions"
+  authors:
+    - name: omoriray
+  year: 2026
+  notes: "Preprint v1.1.1, December 27, 2026."
