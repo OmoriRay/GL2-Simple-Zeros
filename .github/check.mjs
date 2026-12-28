@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '3.0.0';
-const date = '2026-12-28';
+const version = '4.0.0';
+const date = '2026-12-29';
 const author = 'omoriray';
 const read = path => readFileSync(path, 'utf8');
 const problems = /warning:|(?:LaTeX|Package \S+|Class \S+) Warning|Overfull|Underfull|already defined|duplicate (?:anchor|destination)|undefined (?:references|citations)|^!|^error:/im;
@@ -32,8 +32,16 @@ assert.ok(submission === main, 'Manuscript drift');
 for (const path of ['paper/main.tex', 'README.md', 'CITATION.cff', '.zenodo.json']) {
   assert.doesNotMatch(read(path), /\b(?:draft|pending|placeholder|TBD|TODO|to be confirmed|subject to human review|awaiting review)\b/i, path);
 }
-assert.ok(main.includes('\\date{December 28, 2026 (v' + version + ')}'));
+assert.ok(main.includes('\\date{December 29, 2026 (v' + version + ')}'));
 assert.ok(main.includes('hypertexnames=false'));
+const intro = main.split('\\section{A linear detector')[0];
+const pair = main.split('\\section{Pair correlation for one form}')[1].split('\\appendix')[0];
+assert.ok(intro.includes('\\cite[Corollary 1.14]{CKLT}') && main.includes('arXiv:2607.00282'));
+assert.ok(pair.includes('\\cite[Theorem 1.1]{MN}'));
+for (const radius of ['1-\\gamma', '1+\\gamma']) assert.ok(main.includes('at radius $' + radius + '$'));
+for (const value of ['50.007', '36.279', '36.014175', '99.83']) {
+  assert.ok(intro.includes(value + '\\%') && read('README.md').includes(value + '%'), value);
+}
 
 function keys(source, pattern) {
   return [...source.matchAll(pattern)].flatMap(m => m[1].split(',').map(x => x.trim()));
@@ -54,7 +62,7 @@ for (const source of [main, submission]) {
   const refs = keys(tex, /\\(?:eqref|ref|pageref|autoref|cref|Cref)\*?\{([^}]+)\}/g);
   assert.equal(new Set(labels).size, labels.length, 'Duplicate label');
   assert.equal(new Set(bib).size, bib.length, 'Duplicate bibliography key');
-  for (const key of ['Feng', 'Corbett', 'MM', 'HT']) assert.ok(bib.includes(key), 'Missing source ' + key);
+  for (const key of ['Feng', 'Corbett', 'MM', 'HT', 'CKLT', 'MN', 'TZ']) assert.ok(bib.includes(key), 'Missing source ' + key);
   assert.ok(tex.includes('\\begin{maintheorem}'));
   assert.ok(tex.includes('\\tableofcontents') && tex.includes('\\setcounter{tocdepth}{1}'));
   for (const key of refs) assert.ok(labels.includes(key), 'Unresolved reference ' + key);
@@ -77,5 +85,5 @@ for (const path of ['README.md', '.gitignore', '.github/workflows/ci.yml']) {
 }
 const authorBlocks = [...cff.matchAll(/^( *)authors:\r?\n((?:\1  .*\r?\n)+)/gm)];
 assert.deepEqual(authorBlocks.map(m => m[2].trim()), Array(2).fill('- name: ' + author));
-console.log('PASS ASCII, manuscript sync, profiles, rates, Fourier arrays, labels, citations, metadata and available logs');
+console.log('PASS ASCII, manuscript sync, distribution, polylog heights, profiles, rates, Fourier arrays, labels, citations, metadata and available logs');
 

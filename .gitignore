@@ -1,4 +1,4 @@
-# v3.0.0 | 2026-12-28 | omoriray
+# v4.0.0 | 2026-12-29 | omoriray
 # Keep the release root explicit and local research directories private.
 /*
 !/.gitignore
@@ -17,3 +17,4 @@ __pycache__/
 *.xdv
 *.synctex.gz
 /paper/fonts.conf
+/paper/.fontcache/

@@ -27,23 +27,23 @@ pdfauthor={omoriray}}
 \DeclareMathOperator{\sinc}{sinc}
 \title[Simple critical zeros and multiplicities]{Simple critical zeros in holomorphic families and multiplicity bounds for individual $\mathrm{GL}(2)$ $L$-functions}
 \author{omoriray}
-\date{December 28, 2026 (v3.0.0)}
+\date{December 29, 2026 (v4.0.0)}
 \subjclass[2020]{Primary 11M41; Secondary 11F30, 11F72}
 \keywords{Simple zeros, mollifiers, Petersson formula, pair correlation}
 \begin{document}
 \begin{abstract}
-We prove a shifted mollified moment for holomorphic newforms at
-each squarefree level and across even weights at level one. We
-transfer the resulting count of simple critical zeros to equal
-weights. The lower proportion exceeds $30.8666967600\%$ at height
-$N^{1/20}$ and $36.0148444623679\%$ in the weight aspect. A single
-marked profile gives a positive proportion throughout
-$.40684\le\omega\le.40723214$ at height $N^\omega$, where every
-admissible single piece with our linear detector fails.
-For one form under GRH, more than $41.916501049\%$ of the zero mass has
-multiplicity at most two. Allowing a nonpositive Fourier tail
-strictly reduces the pair correlation support needed to detect
-simplicity by this test.
+We prove unconditional bounds for simple critical zeros of
+holomorphic newforms with equal weights. At each squarefree level
+$N$ and fixed even weight the limiting lower proportion exceeds
+$30.86\%$ at $N^{1/20}$ and $36.01\%$ at $(\log N)^A$ for every
+fixed $A>14$. At level one across even weights it exceeds $36.01\%$.
+An eight-coefficient mollifier already gives about $36.0142\%$.
+Keeping an exponential moment of the individual proportions shows
+that over half the forms in the weight aspect individually exceed
+$3.1\%$. At $N^{1/20}$ over $36.27\%$ of forms individually exceed
+$10\%$. A marked mollifier also gives positivity at $N^{.40723214}$.
+Separately, for a fixed form under GRH, more than $41.91\%$ of zero
+mass has multiplicity at most two.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -66,18 +66,20 @@ Our family statistic is
 Both sums use the same family and height. The limit runs through the
 indicated conductor parameter. All exponents are fixed before taking limits.
 
-Our two family results are unconditional.
+Our family results are unconditional. We round strict bounds
+down here and give the sharper rational comparisons in
+Table~\ref{tab:rates}.
 \begin{theorem}[Squarefree levels]\label{th:A}
 Fix an even $k\ge2$. For $H_k^*(N)$ as squarefree $N\to\infty$,
 \[
 \begin{array}{c|cc}
  T&N^{1/20}&N^{.2535}\\ \hline
- \kappa>&30.8666967600\%&12.3722362039\%
+ \kappa>&30.86\%&12.37\%
 \end{array}
 \qquad
 \begin{array}{c|cc}
  T&N^{.25374}&N^{.40722}\\ \hline
- \kappa>&12.3521685819\%&.00094702\%
+ \kappa>&12.35\%&.000947\%
 \end{array}
 \]
 More generally, at $T=N^\omega$ we have
@@ -88,8 +90,9 @@ More generally, at $T=N^\omega$ we have
 Throughout this interval no admissible single piece with the linear
 detector of Section~\ref{sec:count} gives a positive lower bound.
 
-For $T=N^\omega$ with any fixed $0<\omega\le10^{-10}$,
-the limiting lower proportion exceeds $36.014844451765\%$.
+For $T=(\log N)^A$ with any fixed $A>14$, including $A=40$,
+we have $\kappa>36.0148\%$. The same bound holds at $T=N^\omega$
+with any fixed $0<\omega\le10^{-10}$.
 This is an asymptotic assertion with no explicit starting level.
 The estimates hold uniformly for $X\le N\le2X$ with $X$ replacing $N$
 in the heights, hence for every nonempty selection of those levels.
@@ -99,7 +102,7 @@ with $J_0(N)$. Zeros of distinct factors can coincide in the product.
 
 \begin{theorem}[Weights and the single-piece optimum]\label{th:B}
 For all even $K\le k\le2K$ taken together at level one, $T=K^\omega$,
-$0<\omega\le1$, we have $\kappa>36.0148444623679\%$.
+$0<\omega\le1$, we have $\kappa>36.0148\%$.
 With the inverse coefficients and linear detector of Section~\ref{sec:count},
 the single-piece guarantee over real endpoint-normalized $H^1$ profiles
 and $0<\vartheta=2\lambda<1$ has supremum
@@ -116,6 +119,17 @@ gives the same optimum. Already one mark gives positivity at
 $\vartheta=.3267<\vartheta_*$, with the detector still linear.
 The weight average includes both root numbers.
 
+\paragraph{Eight coefficients suffice for most of the gain.}
+In the weight aspect the profile \emph{Two} gives
+$\kappa>36.014175\%$ (about $36.0142\%$). It uses only the unmarked
+powers $1$ through $5$ and the powers $1$ through $3$ with one
+mark $(2)$. It recovers about $99.83\%$ of the improvement from
+$\mathcal U$ to the 139-coefficient Eleven guarantee. The same
+two profiles apply at the logarithmic heights of Theorem~\ref{th:A}.
+
+The next theorem concerns a single fixed form and uses separate
+hypotheses. We return to the distribution within families immediately
+after it.
 \begin{theorem}[One form]\label{th:C}
 Fix a primitive holomorphic cuspidal eigenform, allowing nebentypus,
 and assume GRH for its $L$-function. The lower proportion
@@ -131,6 +145,29 @@ Under the additional pair correlation hypothesis $\PC(.55)$ of that
 section the lower proportion of simple zeros exceeds $.4070695789\%$.
 \end{theorem}
 
+\begin{theorem}[Distribution among forms]\label{th:distribution}
+Let $p_f=S_f(T)/\NN_f(T)$, and choose $f$ uniformly among the
+forms in the indicated family. For every admissible choice in
+Section~\ref{sec:count}, with $D$ given by \eqref{eq:D}, we have
+\begin{equation}\label{eq:distribution}
+ \limsup\E_{\rm unif}e^{-rp_f}\le D,\qquad
+ \liminf\Pr_{\rm unif}(p_f>t)\ge
+ \frac{e^{-rt}-D}{e^{-rt}-e^{-r}}\quad(0\le t<1).
+\end{equation}
+In particular, the following strict comparisons hold.
+\[
+\begin{array}{l|cc}
+ \text{Family and height}&t&\liminf\Pr_{\rm unif}(p_f>t)\\ \hline
+ \text{Level one, }K^\omega,\ 0<\omega\le1&3.1\%&>50.007\%\\
+ \text{Squarefree level, }N^{1/20}&10\%&>36.279\%\\
+ \text{Squarefree level, }(\log N)^A,\ A>14&3.1\%&>50.007\%
+\end{array}
+\]
+\end{theorem}
+These are proportions of forms. No particular member of a growing
+family is singled out, and the witnesses for the two thresholds
+differ from those for the aggregate counts.
+
 \subsection{Benchmarks and scope}
 For a fixed form, count all simple zeros up to absolute height $T$,
 allowing zeros off the line. In bounds of the form
@@ -143,6 +180,16 @@ sixth moment. These power bounds apply along subsequences.
 The $6.96\%$ critical-line bound of \cite[Theorem 1.1]{AT} allows
 multiple zeros. An unconditional positive proportion of simple
 zeros for one form remains open.
+
+Conrey, Kwan, Lin and Turnage-Butterbaugh
+\cite[Corollary 1.14]{CKLT} fix a cuspidal $\mathrm{PGL}(2)$
+representation $\Pi$ and vary primitive Dirichlet characters
+of conductor $q\le Q$ coprime to the conductor of $\Pi$.
+For those twists they obtain a simple critical proportion of at
+least $1/3-O(\eps)$ at $Q^\eps$ and a positive proportion at
+$Q^{1/2-\eps}$. Here the holomorphic newform varies with trivial
+character, either at each prescribed squarefree level or over
+weights at level one. The averaging sets and conductor scales differ.
 
 Theorems~\ref{th:A} and~\ref{th:B} exploit family averaging in the
 counting argument of \cite{CIS}. The relevant resource is the
@@ -169,7 +216,7 @@ outside it that succeeds below its threshold. The ceilings refer
 only to the indicated inequalities.
 
 \section{A linear detector and the counting argument}\label{sec:count}
-Use the following two sets of scales, writing $P$ for the large
+Use the following power scales, writing $P$ for the large
 parameter in estimates and $C$ for the conductor scale.
 \[
 \begin{array}{c|cccc}
@@ -179,6 +226,11 @@ parameter in estimates and $C$ for the conductor scale.
  \text{weight}&K&K^\omega&K^2&0<\omega\le1,\quad0<\lambda<1/2
 \end{array}
 \]
+There is also a second level range
+\[
+ P=X,\quad T=(\log X)^A,\quad C=XT^2,\quad A>14,\quad 0<\lambda<1/2 .
+\]
+The exponent $A$ here is distinct from a mark list below.
 Set $\LL=\log C$, $M=C^\lambda$, $H=\log M$.
 In both families fix $r>0$, $b\in\R\setminus\{0,2\}$,
 $\sigma_0=1/2-r/\LL$ and finitely supported \emph{real} coefficients
@@ -203,7 +255,7 @@ squarefree $n$ represents $(1-x_n)^2$ less the ordered products of
 two distinct prime logarithms divided by $H^2$, a Feng-type correction.
 
 \begin{maintheorem}[Long mollified moment and equal-weight transfer]
-Use the two ranges above and any fixed polynomial data as specified.
+Use any range above and any fixed polynomial data as specified.
 Write $\E$ for the normalized harmonic sum of Section~\ref{sec:shift}.
 For fixed $d$ coprime to $N$, smooth $W$ compactly supported away
 from zero, and the shift discs of that section, put
@@ -216,19 +268,24 @@ moment \eqref{eq:shift} by $\mathcal M_d$. Then
  \left[\mathcal J(a,b_0)+e^{-a-b_0}\mathcal J(-b_0,-a)\right]+o(1)
 \]
 uniformly on the discs and, for levels, over squarefree $X\le N\le2X$.
-In particular the level range reaches every fixed
-$\rho=(1+2\omega)(1/2+\lambda)<1+\omega/2$. For $D$ in \eqref{eq:D},
-the equal-weight family count satisfies $\kappa\ge-\log(D)/r$.
+At power heights the level range reaches every fixed
+$\rho=(1+2\omega)(1/2+\lambda)<1+\omega/2$. At logarithmic
+heights it reaches every fixed $\lambda<1/2$ with $\lambda>0$.
+For $D$ in \eqref{eq:D}, equal weights give \eqref{eq:distribution}
+and $\kappa\ge-\log(D)/r$.
 \end{maintheorem}
 Sections~\ref{sec:shift}--\ref{sec:marked} prove the moment and
 complete the transfer using the following lemma.
 
 \begin{lemma}\label{lem:count}
 Take $I=\{\eta T\le |t|\le T\}$ for fixed $0<\eta<1$, $U=|I|$.
-If a positive probability average has mean
-$U^{-1}\int_I |V\psi(\sigma_0+it)|^2\dd t$ tending to $c$, then
-its lower mean of $S_f(T)/\NN_f(T)$ is at least
-$(1-\eta)(1-\log(c)/r)$.
+Let $F_f=U^{-1}\int_I |V\psi(\sigma_0+it)|^2\dd t$.
+Uniformly in the forms,
+\[
+ e^{-rp_f}\le (1+o_\eta(1))e^{-r(1-\eta)}F_f^{1-\eta}.
+\]
+Thus if $\E_* F_f\to c$ for a probability average with positive
+weights, then $\limsup\E_* e^{-rp_f}\le(e^{-r}c)^{1-\eta}$.
 \end{lemma}
 \begin{proof}
 Choose a unit phase so $F=\eta_f X_f L$ is real on the line.
@@ -275,10 +332,16 @@ The right integral is bounded since the absolutely convergent
 logarithm has no constant term and all frequencies have magnitude
 at least $\log 2$. Left-edge logarithmic singularities are integrable
 by local factorization. Use the same inward limits for both
-rectangles. Jensen in height and in the family bounds the averaged
-logarithmic integral by $(U/2)\log(c+o(1))$. In particular the
-left side forces $c\ge1$. Division by $T\LL/\pi$ proves the
-assertion since $T$ grows as a fixed positive power.
+rectangles. Apply Jensen in height for this form alone, bounding the
+logarithmic integral by $(U/2)\log F_f$. Divide the count by
+$T\LL/\pi$, using $p_f\le1$ to replace its left side by $p_f$
+up to $O(1/\LL+1/T)$. We get
+\[
+ p_f\ge (1-\eta)(1-r^{-1}\log F_f)
+ -O_\eta(1/\LL+\LL/T).
+\]
+In particular the horizontal error tends to zero also at logarithmic
+heights. Exponentiate and use concavity of $x^{1-\eta}$ to conclude.
 \end{proof}
 
 \section{The shifted product and trace variables}\label{sec:shift}
@@ -319,12 +382,19 @@ $\prod_\pm X_f(1-s_\pm)/X_f(s_\pm)
 =e^{-a-b_0}(1+O(1/\LL))$. The root numbers multiply to one.
 Keep this exact multiplier until after taking the diagonal.
 Moving arbitrarily far right permits a smooth cutoff $mn\le CP^\eps$
-with arbitrary power saving. On a sufficiently small positive line
-the integral weights and their fixed scaled derivatives in $t/T$,
-$\log m,\log n$ and, for weights, $k/K$, are $O(P^\eps)$.
-Indeed digamma differences after scaling are polynomial in $1+|s|$
-for $|\Im s|\le P^{\omega/3}$, and the Gaussian absorbs the
-$\LL^2$ and exponential-in-$|\Im s|$ loss from Stirling outside.
+with arbitrary power saving. On $\Re s=1/\LL$ the
+integral weights and their fixed scaled derivatives in $t/T$,
+$\log m,\log n$ and, for weights, $k/K$, are $O(\LL^2)$.
+Indeed for $|\Im s|\le\log^2 P=o(T)$, Stirling bounds the product
+of gamma and conductor ratios by $O(C^{1/\LL})$ times a polynomial
+in $1+|s|$ (the opposite exponential factors cancel). Scaled
+logarithmic derivatives of the ratios cost only such polynomials
+by digamma differences and their derivatives. This also holds for
+the exterior ratio by pairing the arguments with like imaginary
+parts. The Gaussian absorbs these polynomials, and
+$|G(s)/s|\ll e^{-(\Im s)^2}(|s|^{-1}+\LL^2|s|)$, with integral
+$O(\LL^2)$. Outside this interval Stirling costs at most polynomial
+factors in $P,1+|s|$ times $e^{O(|\Im s|)}$, absorbed by the Gaussian.
 These bounds exclude the explicit oscillation $(mu_1/nu_2)^{-it}$
 for mollifier indices $u_1,u_2$.
 
@@ -432,15 +502,24 @@ Sum using $h_N^{-1}\ll X^\eps$ and, for any fixed $\gamma>0$,
 \]
 since each sufficiently large factor is at most $p^\eps$.
 Thus $\E1=1+o(1)$ in both families. Set
-$R=\sqrt C M=X^\rho$, $\rho=(1+2\omega)(1/2+\lambda)$.
-Summing \eqref{eq:short} directly costs
+$R=\sqrt C M$. Summing \eqref{eq:short} directly costs
 $\ll X^{O(\eps)}R^{3/2}/N$ by summing $(mn u_1u_2)^{-1/4}$.
-We instead require only $R/(N\sqrt T)\ll X^{-\sigma}$, where
-$\sigma=1+\omega/2-\rho>0$.
+We use a separate divisor cutoff $Y_0$ given by
+\[
+\begin{array}{c|cc}
+ T &Y_0& R/N\\ \hline
+ X^\omega&T&O(X^{\omega/2-\sigma}),\
+ \sigma=1+\omega/2-(1+2\omega)(1/2+\lambda)>0\\
+ (\log X)^A&X^{1/4}&O(X^{-\delta+o(1)}),\quad\delta=1/2-\lambda>0
+\end{array}
+\]
+In the second row $R=X^{1-\delta}T^{1+2\lambda}$. In particular
+$R/(N\sqrt{Y_0})$ saves a fixed power in either row.
 
 \subsection{Reconstruction at a lower level}
 Take $\eps$ sufficiently small compared with
-$\sigma,\omega,1/2-\omega$. All estimates below are uniform in the divisors
+$\sigma,\omega,1/2-\omega$ in the first row, and with $\delta,1/4$
+in the second. All estimates below are uniform in the divisors
 $LD=N$, $Q\mid D$, $\ell\mid L^\infty$ and the four bad parts.
 Constants may depend on the fixed shifts' discs, $k,d$, profiles and
 smooth weights. We treat the first piece. For the second replace
@@ -516,7 +595,7 @@ For $z=1/2+\xi+it'$, $0\le\xi\le2\eps$, $|t'|\asymp T$,
  \sum_{g\in H_k^*(Q)}\omega_{g,Q}|L(z,g)\Psi_{g,j}|^2
  \ll X^{O(\eps)}(1+TM/\sqrt Q).
 \]
-The off-diagonal contribution with $\max(L,\ell)>T$
+The off-diagonal contribution with $\max(L,\ell)>Y_0$
 is $o(1)$ in each piece.
 \end{lemma}
 \begin{proof}
@@ -585,13 +664,14 @@ $U_g\ll X^\eps Q/D$, the contribution for the fixed data is
  \ll\frac{X^{O(\eps)}\tau(\ell^2)}{\ell\sqrt B}
  \left(\frac1L+\frac{R}{N\sqrt L}\right).
 \]
-For $L>T$ the parentheses are $O(T^{-1}+X^{-\sigma})$.
-For $\ell>T$ extract $T^{-1/2}$ from $1/\ell$, leaving
-$\ell^{-1/2}$ and a net bound $O(T^{-1/2}+X^{-\sigma})$
-apart from divisor factors. The sparse product bound absorbs the
+For $L>Y_0$ the parentheses are
+$O(Y_0^{-1}+R/(N\sqrt{Y_0}))$. For $\ell>Y_0$ leave
+$\ell^{-1/2}$ for summation and bound the rest by
+$O(Y_0^{-1/2}(1+R/N))$. Both save fixed powers of $X$.
+The sparse product bound absorbs the
 remaining sums, including the divisor-many splittings of $B$.
 To subtract the full diagonals return to the truncated sum.
-They require $\ell=w=1$, hence $L>T$ here, and save $1/L$
+They require $\ell=w=1$, hence $L>Y_0$ here, and save $1/L$
 against the absolute mass in Section~\ref{sec:time}.
 \end{proof}
 
@@ -656,10 +736,10 @@ stated decay.
 
 \subsection{Two Poisson summations for the remaining terms}
 \begin{lemma}\label{lem:smallparts}
-In either piece the off-diagonal with $L,\ell\le T$ is
+In either piece the off-diagonal with $L,\ell\le Y_0$ is
 \[
  \ll_d X^{O(\eps)}
- \left(\frac{R\sqrt T}{N^{3/2}}+\frac{R}{NT}
+ \left(\frac{R\sqrt{Y_0}}{N^{3/2}}+\frac{R}{NT}
                     +\frac{R^2}{N^2T}\right)=o(1).
 \]
 \end{lemma}
@@ -692,7 +772,7 @@ For $I=Ax,J=B'y$ the Weil bound and $J_{k-1}(w)\ll_k w$ give
  c^{-1}|S(I,J;c)J_{k-1}(4\pi\sqrt{IJ}/c)|
  \ll_k c^{-3/2+\eps}(IJ)^{3/4}.
 \]
-Indeed $(I,J,c)^{1/2}\le(IJ)^{1/4}$. Since $\rho<5/4$,
+Indeed $(I,J,c)^{1/2}\le(IJ)^{1/4}$. Since $R\le X^{5/4}$ and $\ell\le Y_0\le X^{1/2}$,
 $IJ\ll_d X^{7/2+O(\eps)}$ and there are at most
 $X^{5/2+O(\eps)}$ tuples up to divisor and sparse factors.
 Hence $c>X^{24}$ costs $O(X^{-6})$.
@@ -715,7 +795,7 @@ For fixed bad parts, $(w,D)\le\sqrt{DB}$ and $B=m_1m_2e_1e_2$.
 The total, apart from $X^{O(\eps)}$, is at most a constant times
 \[
  \frac{R}{L\ell D^2}\frac{(w,D)}{\sqrt{m_1m_2}\,e_1e_2}
- \le\frac{R}{L\ell D^{3/2}}\le\frac{R\sqrt T}{N^{3/2}} .
+ \le\frac{R}{L\ell D^{3/2}}\le\frac{R\sqrt{Y_0}}{N^{3/2}} .
 \]
 
 Otherwise let $\Phi$ include the Bessel function, time phase and
@@ -771,8 +851,11 @@ Summing over the two indices costs $M^2$, and
 $TM^2/N\asymp R^2/(N^2T)$.
 All bad parts, auxiliary divisors, blocks and $\ell$ cost
 $X^{O(\eps)}$ by the sparse product estimate and truncation.
-The three exponents before $\eps$ losses are respectively
+At power heights the three exponents before $\eps$ losses are
 $\omega-1/2-\sigma,-\omega/2-\sigma,-2\sigma$, all negative.
+At logarithmic heights they are
+$-3/8-\delta,-\delta,-2\delta$ up to $o(1)$. In particular no
+saving by $T$ alone has to absorb an $X^\eps$ loss.
 \end{proof}
 
 \section{The remaining frequency condition}\label{sec:time}
@@ -785,14 +868,54 @@ $B'=dD_2v_2$ we obtain
  \frac{mu_1}{nu_2}=(A'/B')^2,\qquad
  (mu_1nu_2)^{-1/2}=\frac{g}{dlw_0D_1v_1D_2v_2}.
 \]
-Dropping $1/s_b$ still leaves absolute mass $O(P^{O(\eps)})$
-by harmonic summation in $l,A',B'$ and $w_0$ since the two products
-determine divisor-many preimages. For unequal comparable $A',B'$
-integration by parts gives a sum over differences bounded by
-$\sum_{h\ge1}(1+Th/A')^{-J}\ll A'/T$ for $J>1$.
-The $1/B'$ absorbs $A'$. Noncomparable terms gain $T^{-J}$.
-Hence only $mu_1=nu_2$ survives, with error $O(P^{O(\eps)}/T)$.
-This argument includes level one with all bad parts equal to one.
+We bound the multiplicities explicitly to avoid a power loss.
+For fixed $g\mid d^2,l,w_0,A',B'$ the number of preimages is
+\[
+ \ll_d \tau(l)^2\tau(w_0)^2\tau(A')\tau(B'),
+\]
+where $\tau$ counts divisors. Indeed $D_1,v_1$ are the good and
+bad parts of $A'/g$, and likewise $D_2,v_2$ of $B'/d$.
+There are at most $\tau(D_1)$ choices for $h_1$ and $u''_1=D_1/h_1$.
+The factor $u'_1/h_1$ divides $l=(m_0/h_1)(u'_1/h_1)$ and
+determines $m_0$. The squarefree $u_{1b}$ divides $w_0v_1^2$,
+so has at most $\tau(w_0)\tau(v_1)$ choices and determines $m_b$.
+Multiply the two bounds, using $\tau(l')\le\tau(l)\tau(d^2)$ and
+$\tau(D_j)\tau(v_j)=\tau(D_jv_j)$.
+
+Drop $1/s_b\le1$. All indices have polynomial size by truncation,
+the shifted powers cost $O(1)$ relative to the displayed weight,
+and the profiles are bounded. Integration by parts in $t/T$ gives
+\[
+ \ll_J\LL^2(1+T|\log(A'/B')|)^{-J}
+\]
+for the remaining integral by Section~\ref{sec:shift}. The normalized
+diagonal has coefficient one. The separate $l,w_0$ sums cost
+$O(\LL^8)$ together since
+\[
+ \sum_{n\le x}\tau(n)^2/n\le\sum_{n\le x}\tau_4(n)/n
+ \le(1+\log x)^4 ,
+\]
+where $\tau_4$ counts ordered four-factor decompositions
+(the first inequality follows on prime powers).
+The $A',B'$ sums without oscillation cost $O(\LL^4)$ by harmonic
+summation in two factors each. Thus the absolute mass is
+$O(\LL^{14})$, also before summing the sieve coefficients for a
+single full diagonal with its prefactor $1/(Lh_N)$ stripped off.
+
+Outside $1/2\le A'/B'\le2$ save $T^{-J}$. For comparable unequal
+indices use $2\tau(A')\tau(B')\le\tau(A')^2+\tau(B')^2$ and
+symmetry of the enlarged summation ranges. For $J>1$ their cost
+apart from the preceding $\LL^{10}$ is at most a constant times
+\[
+ \sum_{a\le P^{O(1)}}\frac{\tau(a)^2}{a^2}
+ \sum_{h\ge1}(1+Th/a)^{-J}
+ \ll_J \frac1T\sum_{a\le P^{O(1)}}\frac{\tau(a)^2}{a}
+ \ll \LL^4/T .
+\]
+Here $h=|A'-B'|$ and the inner sum is bounded by the integral
+from zero. Only $mu_1=nu_2$ remains, with error $O(\LL^{14}/T)=o(1)$.
+This includes level one. At $T=(\log X)^{14}$ this estimate alone
+does not give decay.
 
 \section{Replacing harmonic weights}
 Define
@@ -892,10 +1015,16 @@ $|t|\le\log^2 X$, on the disc of radius $1+3\gamma$.
 Convexity bounds its real part above by $O(\log X)$ and the Euler
 series bounds its center. Borel--Carath\'eodory gives
 $O_\gamma(\log X)$ for its modulus at radius $1+2\gamma$.
-At $1-\gamma$ the bound is $O_\gamma(1)$. Three circles at
-$1+\gamma$ gives $O_\gamma((\log X)^{1-c_\gamma})$ for some
+On the circle centered at $2+it$ at radius $1-\gamma$ the Euler
+series gives $O_\gamma(1)$ since $\Re s\ge1+\gamma$.
+Hadamard's three-circles theorem at radius $1+\gamma$ with the
+same center and the two bounding radii just given yields $O_\gamma((\log X)^{1-c_\gamma})$ for some
 $c_\gamma>0$. Hence the lift costs $O_\eps(X^\eps)$ on $\Re s=1-\gamma$
 in this height range, also after local deletions.
+
+The height $4\log^2 X$ in the density estimate concerns only this
+approximation of $Z_f$. Its choice and the exceptional set are
+independent of the zero-counting height $T$.
 
 Use the same Mellin shift to $-\gamma$ with $Y=X^{1/8}$.
 The new integral costs $O(Y^{-\gamma}X^\eps)$ with the high tail
@@ -1110,23 +1239,30 @@ the finitely many deletion patterns. Squeeze the indicator of $I/T$
 by smooth functions supported away from zero using positivity after
 differentiation. This gives the moment in Lemma~\ref{lem:count}.
 
-Since $0\le S_f/\NN_f\le1$, Lemma~\ref{lem:weights} transfers the
-count to $Z_f$ with limiting loss at most $2\epsilon_0$.
-Indeed the two averages before normalization differ by at most
-$\E|Z_f-R_f^+|$, and the normalizing masses both tend to one.
-This argument transfers only the bounded ratio of counts.
+Transfer $e^{-rp_f}\in[e^{-r},1]$ using Lemma~\ref{lem:weights}.
+The two averages with insertions $Z_f$ and $R_f^+$ before normalization
+differ by at most $\E|Z_f-R_f^+|$, and their masses tend to one.
+Thus the upper limit with $Z_f$ is at most $D^{1-\eta}+2\epsilon_0$.
+Only a bounded function of the counts enters this transfer.
 For levels \eqref{eq:norm} gives equal weights directly. For weights
 take $H_0(y)=yH_1(y)$ where $0\le H_1\le1$ equals one on
 $[1+\xi,2-\xi]$. Then $k/(k-1)=1+O(1/K)$ and the omitted fraction
-is $O(\xi+1/K)$ by dimension. First take the family lower limit
-with all cutoffs fixed, then let $\epsilon_0,\eta,\xi$ decrease to zero.
+is $O(\xi+1/K)$ by dimension. Take the upper limit first, then let
+$\epsilon_0,\eta,\xi$ decrease to zero. This proves the first
+inequality of \eqref{eq:distribution}. The pointwise bound
+\[
+ e^{-rp_f}\ge e^{-rt}-(e^{-rt}-e^{-r})\1_{p_f>t}
+\]
+gives the second, including any mass exactly at $t$.
+Finally $e^{-r\E_{\rm unif}p_f}\le\E_{\rm unif}e^{-rp_f}$.
 The uniform zero count converts the mean of ratios to the ratio of
-sums. We have proved
+sums up to $o(1)$, proving
 \begin{equation}\label{eq:rate}
  \kappa\ge-\log D/r .
 \end{equation}
 Uniformity permits aggregation with each level weighted by its total
-zero count, and $X=N$ gives the individual level heights.
+zero count for \eqref{eq:rate} and by its number of forms for
+\eqref{eq:distribution}. Taking $X=N$ gives the individual level heights.
 
 \section{Finite witnesses and the single-piece problem}
 For the profiles in Appendix~\ref{app}, $1\le r\le3$,
@@ -1166,8 +1302,52 @@ The weight rows for Deep and Eleven use $\vartheta=1-2\cdot10^{-15}$
 and $1-2\cdot10^{-18}$ respectively. At $\omega=10^{-10}$ the level
 slacks $1+\omega/2-\rho$ are $10^{-11}+32\cdot10^{-21}$ and
 $3\cdot10^{-20}$ respectively. Both increase as $\omega$ decreases.
+At $T=(\log X)^A$, $A>14$, every weight row of
+Table~\ref{tab:rates} is admissible at squarefree level, since each
+has fixed $\lambda<1/2$. Lemmas~\ref{lem:largeparts}
+and~\ref{lem:smallparts} save powers of $X$, Section~\ref{sec:time}
+saves a power of $\log X$, and Lemma~\ref{lem:weights} is independent
+of $T$. In particular the weight row of Eleven proves the logarithmic
+case of Theorem~\ref{th:A}.
 Keep the exponent fixed throughout each limit. Neither a bounded
 height nor an effective onset follows.
+
+\subsection{Two short witnesses for the distribution}
+Use the following eight-coefficient profiles in \eqref{eq:distribution}.
+The last column is a strict lower bound for the limiting lower
+fraction of forms with $p_f>t$.
+\[
+\begin{array}{l|rrrrrr}
+ &\lambda&r&b&t&d_0&q\\ \hline
+ \text{Weight}&.499999999&1.663290&1.025610&.031&.569574604&.50007\\
+ \text{Level}&.4318181818&1.652369&1.043365&.10&.609664323&.36279\\
+\end{array}
+\]
+Weight applies also to $T=(\log N)^A$, $A>14$, and Level uses
+$\omega=.05$, with the same length as High. Each has five unmarked
+and three marked coefficients in Appendix~\ref{app}. For
+$E(x)=\sum_{j=0}^{66}x^j/j!$ and $E^+(x)=E(x)+2x^{67}/67!$,
+the rational comparisons in both rows are
+\[
+ D_+<d_0<\frac{1-q}{E^+(rt)}+\frac{q}{E^+(r)}
+ \le (1-q)e^{-rt}+q e^{-r}.
+\]
+Rearranging proves the strict assertions of Theorem~\ref{th:distribution}.
+The positive weights $1-q,q$ allow both exponentials to be
+bounded from below.
+
+For the comparison in the introduction write $u,v$ for $-\log D/r$
+in the weight rows of Two and Eleven. Taking the opposite endpoints
+in the polynomial comparison and subtracting the tail gives $D_-$.
+For $s=.36014176,.360148445$, respectively, $D_-E(rs)>1$.
+Thus $u<.36014176$, $v<.360148445$. With the lower bounds in
+Table~\ref{tab:rates} and the two bounds on $\mathcal U$ this gives
+\[
+ .99827<\frac{u-\mathcal U}{v-\mathcal U}<.99828 .
+\]
+The quotient increases with $u$ and decreases with $v$ and
+$\mathcal U$. This compares two certified tests and makes no claim
+of optimality among marked profiles.
 
 \subsection{Separation in length and height}
 Keep the eight Square coefficients unchanged. The same rational
@@ -1318,6 +1498,14 @@ allows a shorter length. Together with the degree-six row of
 Table~\ref{tab:rates} this proves Theorem~\ref{th:B}.
 
 \section{Pair correlation for one form}\label{sec:pair}
+For a fixed newform under GRH, Milinovich and Ng
+\cite[Theorem 1.1]{MN} obtain $\gg_{f,\eps}T(\log T)^{-\eps}$
+simple zeros of positive ordinate up to $T$ for every $\eps>0$.
+Relative to $T\log T$ this lower bound tends to zero.
+Our positive proportion under GRH alone includes double zeros.
+The simple-zero proportion in Theorem~\ref{th:C} additionally
+requires $\PC(.55)$.
+
 Assume GRH for $L(s,f)$ alone. Reset $\LL=\log(N(T/2\pi)^2)$,
 $D=\LL/(2\pi)$ and $\NN=\NN_f(T)\sim2TD$.
 Sum over zero labels $\gamma$ with repetitions, and set
@@ -1613,7 +1801,7 @@ Indented continuations belong to the preceding line.
 2        -33626778 4942445 -143273
 \end{verbatim}
 }
-\par\smallskip\noindent\textbf{Average}\nopagebreak
+\clearpage\noindent\textbf{Average}\nopagebreak
 {\footnotesize\begin{verbatim}
 -        114343264 -27710641 13142667 526395 -301685
 2        -47588851 7765529 -599687
@@ -1630,10 +1818,22 @@ Indented continuations belong to the preceding line.
 -        85246163 2890 14023991 56824 610016 60116
 \end{verbatim}
 }
-\clearpage\noindent\textbf{Two}\nopagebreak
+\par\smallskip\noindent\textbf{Two}\nopagebreak
 {\footnotesize\begin{verbatim}
 -        130249504 -53531814 20564726 2839432 -121848
 2        -92593904 14191290 -5081549
+\end{verbatim}
+}
+\par\smallskip\noindent\textbf{Weight}\nopagebreak
+{\footnotesize\begin{verbatim}
+-        126443053 -53873622 26897571 385747 147251
+2        -89838292 17610017 -5391090
+\end{verbatim}
+}
+\par\smallskip\noindent\textbf{Level}\nopagebreak
+{\footnotesize\begin{verbatim}
+-        123978339 -47380706 22765716 796126 -159475
+2        -79543787 14997637 -3478761
 \end{verbatim}
 }
 \par\smallskip\noindent\textbf{Full}\nopagebreak
@@ -1689,7 +1889,7 @@ Indented continuations belong to the preceding line.
 9         1063385412537
 \end{verbatim}
 }
-\clearpage\noindent\textbf{High}\nopagebreak
+\par\smallskip\noindent\textbf{High}\nopagebreak
 {\footnotesize\begin{verbatim}
 -         162026204 -142858626 95826134 -685525 -20420938 6112751
 2         -373458276 476627974 -192710473 6633312
@@ -1870,7 +2070,7 @@ Read each array across lines, retaining zeros.
 -1579319 -845559 -190995 0 0 0 0 -10932 -191632
 \end{verbatim}
 }
-\clearpage\noindent\textbf{Half-window periodic dual array}\nopagebreak
+\par\smallskip\noindent\textbf{Half-window periodic dual array}\nopagebreak
 {\footnotesize\begin{verbatim}
 28578203053 0 0 0 0 12600883 0 176399323 201200916 436959845 75814986 55769301
 27005611208 0 0 0 0 0 0 67139745 47292127 569168276 431905847 0 24094160345 0
@@ -1926,7 +2126,7 @@ Read each array across lines, retaining zeros.
 63903419643 8768160398 36270029371 1802251406 48620838231 64820467974
 \end{verbatim}
 }
-\clearpage\noindent\textbf{Threshold periodic dual array}\nopagebreak
+\par\smallskip\noindent\textbf{Threshold periodic dual array}\nopagebreak
 {\footnotesize\begin{verbatim}
 28289833815 0 0 0 0 23445405 0 191684408 184575325 537853417 104181024 74158974
 26397425211 0 0 0 0 0 0 77029950 69074316 722578339 467732464 0 22956192810
@@ -2309,6 +2509,10 @@ Invent. Math. \textbf{94} (1988), 403--419.
 \bibitem{CIS} J. B. Conrey, H. Iwaniec and K. Soundararajan,
 \emph{Critical zeros of Dirichlet $L$-functions},
 J. Reine Angew. Math. \textbf{681} (2013), 175--198.
+\bibitem{CKLT} B. Conrey, C.-H. Kwan, Y. Lin and C. L. Turnage-Butterbaugh,
+\emph{Critical zeros and unconditional mean value theorems for twisted
+$\mathrm{PGL}(2)$ and $\mathrm{PGL}(3)$ $L$-functions},
+arXiv:2607.00282 (2026).
 \bibitem{Corbett} A. Corbett,
 \emph{An explicit conductor formula for $\mathrm{GL}_n\times\mathrm{GL}_1$},
 arXiv:1706.04988v3.
@@ -2334,6 +2538,9 @@ $L$-function at the central point}, arXiv:0803.1870.
 \bibitem{MM} T. Mandal and S. Mondal,
 \emph{On the change of epsilon factors for symmetric square transfers
 under twisting and applications}, arXiv:2312.04505v2.
+\bibitem{MN} M. B. Milinovich and N. Ng,
+\emph{Simple zeros of modular $L$-functions},
+Proc. Lond. Math. Soc. (3) \textbf{109} (2014), 1465--1506.
 \bibitem{MV} H. L. Montgomery and R. C. Vaughan,
 \emph{Hilbert's inequality}, J. London Math. Soc. (2) \textbf{8}
 (1974), 73--82.

@@ -1,4 +1,4 @@
-"""GL(2) v3.0.0 finite certificates. No external data needed for the arithmetic."""
+"""GL(2) v4.0.0 finite certificates. No external data needed for the arithmetic."""
 from argparse import ArgumentParser
 from fractions import Fraction as F
 from functools import lru_cache
@@ -646,6 +646,10 @@ FULL = {
     (3, 3): (1688627315,),
     (6,): (-4498418825,),
 }
+WEIGHT = {(): (126443053, -53873622, 26897571, 385747, 147251),
+          (2,): (-89838292, 17610017, -5391090)}
+LEVEL = {(): (123978339, -47380706, 22765716, 796126, -159475),
+         (2,): (-79543787, 14997637, -3478761)}
 TWO = {(): (130249504, -53531814, 20564726, 2839432, -121848),
        (2,): (-92593904, 14191290, -5081549)}
 PRIME = {(): (123751848, -43374332, 18258028, 1677410, -312954),
@@ -758,12 +762,18 @@ def quadratic(data):
             [F(x, common*UNIT**2) for x in w], F(tail, UNIT**2))
 
 
+def exp_bounds(x):
+    """Taylor bounds, with successive tail terms in ratio at most 3/68."""
+    check(0 <= x <= 3 and ORDER == 66, "exponential range")
+    lower = sum(x**i/F(factorial(i)) for i in range(ORDER+1))
+    return lower, lower+2*x**(ORDER+1)/factorial(ORDER+1)
+
+
 def moment_polynomials(sums, r, b):
     """Enclose coefficients of lambda*D before the two series tails."""
     h, w, tail = sums
-    er = sum(r**i/factorial(i) for i in range(ORDER+1))
+    er, er_upper = exp_bounds(r)
     n0 = ORDER+1
-    er_upper = er+2*r**n0/factorial(n0)
     lo = [0]*n0
     hi = [0]*n0
     for z, u, v, lower, upper in [(-r, 1, b, 1/er_upper, 1/er),
@@ -777,14 +787,21 @@ def moment_polynomials(sums, r, b):
     return lo, hi, error
 
 
-def certificate(label, data, lam, r, b, target, *, sums=None):
-    lam, r, b, target = map(F, (lam, r, b, target))
+def moment_bounds(data, lam, r, b, sums=None):
     check(0 < 2*lam < 1 and 1 <= r <= 3 and lam*r <= 1 and 0 < b < 2,
           "strict interior and tail assumptions")
     lo, hi, error = moment_polynomials(quadratic(data) if sums is None else sums, r, b)
     lower_result = sum(t*lam**(n-1) for n, t in enumerate(lo))
     D = sum(t*lam**(n-1) for n, t in enumerate(hi))+error
     check(0 < lower_result-error <= D < 1 and error < F(1, 10**15), "series control")
+    return lower_result-error, D
+
+
+def certificate(label, data, lam, r, b, target, *, sums=None, cap=None):
+    lam, r, b, target = map(F, (lam, r, b, target))
+    lower, D = moment_bounds(data, lam, r, b, sums)
+    if cap is not None:
+        check(lower*exp_bounds(r*cap)[0] > 1, "rate upper endpoint")
     # Round outward before the logarithm to limit denominator growth.
     gap = F((1-D)*10**22//1, 10**22)
     bound = sum(gap**j/j for j in range(1, 41))/r
@@ -817,12 +834,75 @@ LEVELS = (
     ("1e-10", ".49999999985", "1.00000000004999999997", "Eleven", "1.231024955", "1.045836005", ".36014844451765"),
 )
 WEIGHTS = (
+    ("Single", ".499999999", "1.2419585", "1.0427636", ".35626857391"),
+    ("Two", ".499999999", "1.230976", "1.045845", ".36014175"),
     ("Deep", ".499999999999999", "1.231024955", "1.045836005", ".3601484446236"),
     ("Eleven", ".499999999999999999", "1.231024955", "1.045836005", ".360148444623679"),
 )
-PROFILES = {"Square": SQUARE, "Average": AVERAGE, "Prime": PRIME, "Full": FULL,
+# Name, length, detector parameters, threshold, upper D, strict probability.
+DISTRIBUTION = (
+    ("Weight", ".499999999", "1.663290", "1.025610", ".031", ".569574604", ".50007"),
+    ("Level", ".4318181818", "1.652369", "1.043365", ".10", ".609664323", ".36279"),
+)
+CAPS = {"Two": F(".36014176"), "Eleven": F(".360148445")}
+PROFILES = {"Weight": WEIGHT, "Level": LEVEL, "Square": SQUARE, "Average": AVERAGE, "Prime": PRIME, "Full": FULL,
             "Summit": SUMMIT, "Orbit": ORBIT, "Lunar": LUNAR, "Ridge": RIDGE, "Eleven": ELEVEN,
             "Single": {(): SINGLE[-1]}, "Two": TWO, "High": HIGH, "Mid": MID, "Deep": DEEP}
+
+
+def check_short_integrals(data, sums):
+    """Independently integrate the two inverse transforms before collecting H,J."""
+    # A single mark contributes Z^-2 or -X^-2. Two Z^-2 terms
+    # have weight 1+3! including the shared prime. Use ordered pairs.
+    terms = []
+    for row, i, k, sign in [(data[()], 0, 0, 1), (data[(2,)], 0, 2, 1),
+                            (data[(2,)], 2, 0, -1)]:
+        for degree in range(ORDER+1 if i else 2):
+            for p, coeff in enumerate(row, 1):
+                power = p+i+degree-1
+                value = F(sign*(-1 if i and degree % 2 else 1)*coeff*factorial(p),
+                          UNIT*factorial(power))
+                terms.append((degree, power, k, value))
+    h = [F(0)]*(ORDER+1)
+    mixed = h.copy()
+    for l, x, a, left in terms:
+        for m, y, b, right in terms:
+            if l+m > ORDER:
+                continue
+            # Integral of u^(x+y)*(1-u)^(a+b)/(a+b)! on [0,1].
+            beta = prod(range(x+y+1, x+y+a+b+2))
+            value = left*right*(7 if a == b == 2 else 1)/beta
+            h[l+m] += value
+            mixed[l+m] += l*m*value
+    check((h, mixed) == tuple(sums[:2]), "independent short integral")
+
+
+def polylog_check(lam, exponent=40):
+    # T contributes X^o(1); Y_0 = X^(1/4) still gives a power saving.
+    rho, cutoff = F(1, 2)+lam, F(1, 4)
+    check(0 < lam < F(1, 2), "polylog length")
+    check(max(-cutoff/2, rho-1-cutoff/2, rho+cutoff/2-F(3, 2),
+              rho-1, 2*rho-2) < 0, "polylog power savings")
+    check(exponent > 2+4+4+4, "polylog frequency loss")
+
+
+def distribution(name, length, r, b, threshold, ceiling, target, *, data=None):
+    lam, r, b, t, d0, q = map(F, (length, r, b, threshold, ceiling, target))
+    data = PROFILES[name] if data is None else data
+    check({a: len(row) for a, row in data.items()} == {(): 5, (2,): 3}, "eight coefficients")
+    check(0 <= t < 1 and 0 < q < 1, "distribution domain")
+    if name == "Level":
+        omega = F(1, 20)
+        check((1+2*omega)*(F(1, 2)+lam) < 1+omega/2, "distribution level length")
+    else:
+        polylog_check(lam)
+    sums = quadratic(data)
+    check_short_integrals(data, sums)
+    _, upper = moment_bounds(data, lam, r, b, sums)
+    check(upper < d0, "distribution moment")
+    a, z = 1/exp_bounds(r*t)[1], 1/exp_bounds(r)[1]
+    check(a > z and (1-q)*a+q*z > d0, "distribution probability")
+    print(name, "D <", ceiling, "threshold", t, "fraction >", fixed((a-d0)/(a-z)))
 
 
 def moments():
@@ -839,14 +919,25 @@ def moments():
     check(match((2, 2), (2, 2))[0, 0] == 1+4*6+2*6**2, "ordered repeated marks")
     check(match((2, 3), (3, 2))[0, 0] == 1+6+2*12+30+6*30+12**2, "mixed labels")
     lam = F(".499999999")
-    for poly, goal in zip(SINGLE, (".356267638", ".356268557", ".35626857390", ".35626857391")):
+    for poly, goal in zip(SINGLE[:-1], (".356267638", ".356268557", ".35626857390"), strict=True):
         certificate("degree "+str(len(poly)), {(): poly}, lam, "1.2419585", "1.0427636", goal)
-    certificate("two", TWO, lam, "1.230976", "1.045845", ".36014175")
-    sums = {name: quadratic(data) for name, data in PROFILES.items() if name not in ("Single", "Two")}
+    sums = {name: quadratic(data) for name, data in PROFILES.items() if name not in ("Weight", "Level")}
     for omega, length, _, name, r, b, rate in LEVELS:
         certificate(name+" at "+omega, PROFILES[name], length, r, b, rate, sums=sums[name])
+    check_short_integrals(TWO, sums["Two"])
+    rates = {}
     for name, length, r, b, rate in WEIGHTS:
-        certificate(name+" in weight", PROFILES[name], length, r, b, rate, sums=sums[name])
+        polylog_check(F(length))
+        certificate(name+" in weight", PROFILES[name], length, r, b, rate,
+                    sums=sums[name], cap=CAPS.get(name))
+        rates[name] = F(rate)
+    low, high = rates["Single"], F(".3562685747")
+    check(low < high < rates["Two"] < CAPS["Two"] < rates["Eleven"] < CAPS["Eleven"],
+          "gain ordering")
+    check((rates["Two"]-high)/(CAPS["Eleven"]-high) > F(".99827")
+          and (CAPS["Two"]-low)/(rates["Eleven"]-low) < F(".99828"), "Two gain")
+    for row in DISTRIBUTION:
+        distribution(*row)
     height_interval(sums["Ridge"])
     for omega, length, _, r, b, ceiling, rate in SEPARATION:
         lam = F(length)
@@ -1298,7 +1389,16 @@ def mutation_tests():
     doubled = list(FINE_PERIODIC)
     doubled[500-25] *= 2
     bad_tail = FINE_HALF[:64]+(1,)+FINE_HALF[65:]
+    weight, level = DISTRIBUTION
     cases = [
+        ("distribution probability", lambda: distribution(*weight[:-1], ".50008")),
+        ("distribution probability", lambda: distribution(*level[:-1], ".36280")),
+        ("distribution moment", lambda: distribution(*level, data=WEIGHT)),
+        ("independent short integral", lambda: check_short_integrals(WEIGHT, quadratic(LEVEL))),
+        ("distribution domain", lambda: distribution(*weight[:4], "1", *weight[5:])),
+        ("distribution level length", lambda: distribution("Level", ".432", *level[2:])),
+        ("polylog length", lambda: polylog_check(F(".5"))),
+        ("polylog frequency loss", lambda: polylog_check(F(".49"), 14)),
         ("leading coefficient", lambda: quadratic({**ELEVEN, (): (UNIT-1,)})),
         ("profile domain", lambda: quadratic({**SUMMIT, (1,): (1,)})),
         ("strict interior and tail assumptions",
@@ -1355,17 +1455,35 @@ def check_tex():
         height = "$10^{-10}$" if omega == "1e-10" else omega
         check("&".join((name, height, length, r, b, rate))+r"\\" in tex, name+" row")
     for name, *params in WEIGHTS:
-        check("&".join((name, "--", *params))+r"\\" in tex, "weight row")
+        label = "Single (6)" if name == "Single" else name
+        check("&".join((label, "--", *params))+r"\\" in tex, "weight row")
+    for name, *params in DISTRIBUTION:
+        check(r"\text{"+name+"}&"+"&".join(params)+r"\\" in tex, name+" distribution row")
     for omega, length, rho, r, b, ceiling, rate in SEPARATION:
         theta = fixed(2*F(length), len(length)-1)[1:].rstrip("0")
         check("&".join((theta, r, b, ceiling, omega, rho)) in tex and rate in tex,
               "separation row "+omega)
     results = tex.split(r"\begin{theorem}", 1)[1].split(r"\subsection", 1)[0]
     percentages = [F(x)/100 for x in re.findall(r"([\d.]+)\\%", results)]
-    expected = [row[-1] for row in LEVELS if row[3] in ("Summit", "Orbit", "Lunar")]
-    expected += [BASE+GAIN*(TOP-F(".40722")), LEVELS[-1][-1], WEIGHTS[-1][-1], ".35626857391",
-                 ".3562685747", ".41916501049", ".41949111945", ".004070695789"]
-    check(percentages == list(map(F, expected)), "theorem percentages and units")
+    sharp = [F(row[-1]) for row in LEVELS if row[3] in ("Summit", "Orbit", "Lunar")]
+    sharp += [BASE+GAIN*(TOP-F(".40722")), F(LEVELS[-1][-1]), F(WEIGHTS[-1][-1])]
+    rounded = list(map(F, (".3086", ".1237", ".1235", ".00000947", ".360148", ".360148")))
+    check(all(0 < a <= b for a, b in zip(rounded, sharp, strict=True)), "rounded family claims")
+    expected = rounded + list(map(F, (WEIGHTS[0][-1], ".3562685747", WEIGHTS[1][-1],
+                                     ".360142", ".9983", ".41916501049", ".41949111945",
+                                     ".004070695789")))
+    for row in (*DISTRIBUTION, DISTRIBUTION[0]):
+        expected.extend([F(row[4]), F(row[-1])])
+    check(percentages == expected, "theorem percentages and units")
+    abstract = tex.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+    summary = [F(x)/100 for x in re.findall(r"([\d.]+)\\%", abstract)]
+    check(summary == list(map(F, (".3086", ".3601", ".3601", ".360142", ".031",
+                                  ".3627", ".10", ".4191"))), "abstract percentages")
+    for marker in (r"T=(\log N)^A", r"A>14", r"A=40", r"\LL^{14}/T",
+                   r"(\log X)^A&X^{1/4}", r"\limsup\E_{\rm unif}e^{-rp_f}\le D",
+                   r"\frac{e^{-rt}-D}{e^{-rt}-e^{-r}}", r"0\le t<1",
+                   r".99827<\frac{u-\mathcal U}{v-\mathcal U}<.99828", ".36014176,.360148445"):
+        check(marker in tex, "printed comparison "+marker)
     check(r".54842\le\Delta_A<.5486398323<.5501939647<\Delta_B<.5501939648" in results,
           "Fourier threshold statement")
     check(r".40684\le\omega\le.40723214" in results

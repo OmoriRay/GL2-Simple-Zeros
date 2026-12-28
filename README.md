@@ -1,10 +1,29 @@
-# GL2-Simple-Zeros v3.0.0
+# GL2-Simple-Zeros v4.0.0
 
 **Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions**
 
-omoriray | 2026-12-28
+omoriray | 2026-12-29
 
 [Public preprint](paper/main.pdf) | [Submission copy](paper/tlms-submission.pdf) | [Source](paper/main.tex)
+
+## Distribution among forms
+
+Choose one normalized newform uniformly, counting conjugate embeddings
+separately. Write p_f for its fraction of simple critical zeros among
+all nontrivial zeros up to absolute height T, counted with multiplicity.
+Theorem D gives the following **strict asymptotic lower bounds**.
+
+| Family | Height | Individual threshold | Fraction exceeding it |
+| --- | --- | ---: | ---: |
+| Level one, even weights in [K,2K] | K^omega, 0 < omega <= 1 | 3.1% | >50.007% |
+| Each squarefree level, fixed even weight | N^(1/20) | 10% | >36.279% |
+| Each squarefree level, fixed even weight | (log N)^A, A > 14 | 3.1% | >50.007% |
+
+For each admissible detector the equal-weight limsup of the mean of
+exp(-r p_f) is at most D. For 0 <= t < 1 the lower limiting fraction
+with p_f > t is at least (exp(-rt)-D)/(exp(-rt)-exp(-r)).
+The Weight and Level profiles each use eight coefficients.
+These bounds do not identify any particular form.
 
 ## Unconditional family bounds
 
@@ -15,6 +34,7 @@ counts, including multiplicity. All heights and lengths use fixed exponents.
 
 | Height | Strict lower bound | Profile | Lambda |
 | --- | ---: | --- | ---: |
+| (log N)^A, A > 14 | 36.0148444623679% | Eleven | 0.499999999999999999 |
 | N^(1/20) | 30.8666967600% | Summit | 0.4318181818181 |
 | N^0.2535 | 12.3722362039% | Orbit | 0.2476775049767 |
 | N^0.25374 | 12.3521685819% | Lunar | 0.2475190383951 |
@@ -22,10 +42,14 @@ counts, including multiplicity. All heights and lengths use fixed exponents.
 | N^0.40722 | 0.00094702% | Ridge | 0.1633506754803 |
 | N^omega for fixed 0 < omega <= 10^-10 | 36.014844451765% | Eleven | 0.49999999985 |
 
-The small-exponent assertion is asymptotic with no explicit starting level.
+At polylogarithmic height, including A = 40, the divisor cutoff is
+X^(1/4) and the unequal-frequency error is O((log C)^14/T).
+This proof gives no decay at A = 14. The equal-weight transfer uses
+a separate symmetric-square approximation independent of T.
+There is no explicit starting level.
 Weight two gives no assertion about coincident zeros in the product for J_0(N).
 
-The shifted harmonic moment now covers rho = (1+2*omega)*(1/2+lambda)
+At power heights the shifted harmonic moment covers rho = (1+2*omega)*(1/2+lambda)
 < 1+omega/2 for 0 < omega < 1/2. The proof keeps both logarithmic phases
 after Poisson summation, handles the exceptional moduli by Ramanujan sums
 and controls the large divisors by reconstruction and a spectral mean square.
@@ -41,7 +65,10 @@ with lambda = 0.1633451444963 + 0.4556*(0.40723214 - omega).
 At level one, summing over all even weights in [K,2K] at height K^omega
 for fixed 0 < omega <= 1 gives over **36.0148444623679%** with the
 139-coefficient Eleven profile. The single-piece guarantee has supremum
-at most 35.62685747%. Neither family result gives a bound for each form.
+at most 35.62685747%. The eight-coefficient
+**Two** profile already gives a strict 36.014175% (about 36.0142%).
+It captures about 99.83% of the gain from the single-piece supremum
+to Eleven. Both profiles also apply at the polylogarithmic heights above.
 
 ## One form under GRH
 
@@ -72,8 +99,9 @@ node .github/check.mjs
 The verifier uses standard-library integer and rational arithmetic.
 It checks strict margins, series tails, Bernstein covers, Fourier signs,
 periodic dual bounds and finite examples of the trace arithmetic. It also
-requires all ten mutated certificates to fail at the intended checks.
-The Node check compares both manuscripts, all printed coefficient arrays,
+recomputes the short profiles by integrating ordered pairs independently
+and requires all 18 mutations to fail at their intended checks.
+The Node check compares the two sources byte for byte, all printed coefficient arrays,
 the level and weight witnesses, references, ASCII, metadata and available logs.
 The paper supplies the analytic proofs. Neither check verifies those proofs.
 

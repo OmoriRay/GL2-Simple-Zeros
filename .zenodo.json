@@ -2,18 +2,20 @@
   "title": "Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "3.0.0",
-  "publication_date": "2026-12-28",
+  "version": "4.0.0",
+  "publication_date": "2026-12-29",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "Unconditional equal-weight family bounds for simple critical zeros of holomorphic newforms exceed 30.8666967600% at height N^(1/20) for squarefree levels and 36.0148444623679% in the level-one weight aspect. A marked inverse gives a positive proportion at N^0.40723214 beyond the single-piece range of the linear detector. For one form under GRH, more than 41.916501049% of zero mass has multiplicity at most two. The individual simplicity bound additionally assumes PC(0.55). omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal adversarial auditing and computational verification.",
+  "description": "At each squarefree level N and fixed even weight the lower proportion of simple critical zeros exceeds 36.0148% at (log N)^A for fixed A > 14. More than 50.007% of forms individually exceed 3.1% there and in the level-one weight aspect. At N^(1/20) more than 36.279% of forms individually exceed 10%. A marked inverse gives positivity at N^0.40723214. For a fixed form under GRH more than 41.916501049% of zero mass has multiplicity at most two. The positive simple-zero proportion for a fixed form additionally assumes PC(0.55). omoriray is the sole responsible author. OpenAI and Gemini assisted with mathematical research, drafting, internal adversarial auditing and computational verification.",
   "keywords": [
     "L-functions",
     "simple zeros",
     "mollifiers",
-    "pair correlation"
+    "pair correlation",
+    "holomorphic newforms",
+    "zero distribution"
   ]
 }
