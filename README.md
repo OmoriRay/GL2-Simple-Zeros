@@ -1,4 +1,4 @@
-# GL2-Simple-Zeros v2.0.0
+# GL2-Simple-Zeros v3.0.0
 
 **Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions**
 
@@ -15,12 +15,12 @@ counts, including multiplicity. All heights and lengths use fixed exponents.
 
 | Height | Strict lower bound | Profile | Lambda |
 | --- | ---: | --- | ---: |
-| N^(1/20) | 30.86669648% | High | 0.4318181818 |
-| N^0.2535 | 12.37222874% | Mid | 0.2476775 |
-| N^0.25374 | 12.35216369% | Mid | 0.247519 |
+| N^(1/20) | 30.8666967600% | Summit | 0.4318181818181 |
+| N^0.2535 | 12.3722362039% | Orbit | 0.2476775049767 |
+| N^0.25374 | 12.3521685819% | Lunar | 0.2475190383951 |
 | N^0.4068 | 0.022164% | Square | 0.1635 |
-| N^0.40722 | 0.0005436% | Square | 0.16335 |
-| N^omega for fixed 0 < omega <= 10^-10 | 36.014844451% | Deep | 0.49999999984 |
+| N^0.40722 | 0.00094702% | Ridge | 0.1633506754803 |
+| N^omega for fixed 0 < omega <= 10^-10 | 36.014844451765% | Eleven | 0.49999999985 |
 
 The small-exponent assertion is asymptotic with no explicit starting level.
 Weight two gives no assertion about coincident zeros in the product for J_0(N).
@@ -34,26 +34,27 @@ Positive finite insertions transfer the bounded zero count to equal weights.
 For the specified inverse and linear detector, the single-piece threshold
 satisfies 0.32704812 < theta_* < 0.32704814 with theta = 2*lambda.
 The supremum of admissible positive single-piece height exponents lies
-between 0.4068 and 0.40684. Thus 0.25374 now allows a positive single
-piece. At 0.40722 the marked profile succeeds beyond both thresholds.
+between 0.4068 and 0.40684. Throughout 0.40684 <= omega <= 0.40723214,
+Ridge gives kappa > 10^-9 + 0.78*(0.40723214 - omega) in units of one,
+with lambda = 0.1633451444963 + 0.4556*(0.40723214 - omega).
 
 At level one, summing over all even weights in [K,2K] at height K^omega
-for fixed 0 < omega <= 1 gives over **36.01484446236%** with the
-97-coefficient Deep profile. The single-piece guarantee has supremum
+for fixed 0 < omega <= 1 gives over **36.0148444623679%** with the
+139-coefficient Eleven profile. The single-piece guarantee has supremum
 at most 35.62685747%. Neither family result gives a bound for each form.
 
 ## One form under GRH
 
 For a fixed primitive holomorphic cusp form under GRH, more than
-**41.91564489%** of the zero mass has multiplicity at most two.
-The half-window single-kernel guarantee is at most 41.96588671%.
+**41.916501049%** of the zero mass has multiplicity at most two.
+The half-window single-kernel guarantee is at most 41.949111945%.
 The relaxed and bandlimited thresholds satisfy
 
 ```text
-0.5483 <= Delta_A < 0.5486444616 < 0.5501939647 < Delta_B < 0.5501939648.
+0.54842 <= Delta_A < 0.5486398323 < 0.5501939647 < Delta_B < 0.5501939648.
 ```
 
-The simple-zero bound above 0.40562828% also requires PC(0.55).
+The simple-zero bound above 0.4070695789% also requires PC(0.55).
 An unconditional positive proportion for an individual form remains open.
 
 ## Reproduce
@@ -62,6 +63,7 @@ From the repository root with Python 3.13, Node.js 22 or later and Tectonic 0.17
 
 ```sh
 python -B scripts/verify_certificates.py
+python scripts/verify_certificates.py --check-tex
 tectonic --keep-logs paper/main.tex
 tectonic --keep-logs paper/tlms-submission.tex
 node .github/check.mjs
@@ -69,7 +71,8 @@ node .github/check.mjs
 
 The verifier uses standard-library integer and rational arithmetic.
 It checks strict margins, series tails, Bernstein covers, Fourier signs,
-periodic dual bounds and finite examples of the trace arithmetic.
+periodic dual bounds and finite examples of the trace arithmetic. It also
+requires all ten mutated certificates to fail at the intended checks.
 The Node check compares both manuscripts, all printed coefficient arrays,
 the level and weight witnesses, references, ASCII, metadata and available logs.
 The paper supplies the analytic proofs. Neither check verifies those proofs.

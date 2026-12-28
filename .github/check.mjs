@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const version = '2.0.0';
+const version = '3.0.0';
 const date = '2026-12-28';
 const author = 'omoriray';
 const read = path => readFileSync(path, 'utf8');
