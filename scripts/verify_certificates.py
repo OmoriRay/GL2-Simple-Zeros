@@ -1,4 +1,4 @@
-"""GL(2) v4.0.0 finite certificates. No external data needed for the arithmetic."""
+"""GL(2) v4.1.0 finite certificates. No external data needed for the arithmetic."""
 from argparse import ArgumentParser
 from fractions import Fraction as F
 from functools import lru_cache

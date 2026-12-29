@@ -1,4 +1,4 @@
-# GL2-Simple-Zeros v4.0.0
+# GL2-Simple-Zeros v4.1.0
 
 **Simple critical zeros in holomorphic families and multiplicity bounds for individual GL(2) L-functions**
 

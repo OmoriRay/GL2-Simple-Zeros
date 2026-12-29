@@ -1,4 +1,4 @@
-# v4.0.0 | 2026-12-29 | omoriray
+# v4.1.0 | 2026-12-29 | omoriray
 name: Preprint and certificate checks
 on: [push, pull_request]
 permissions:
